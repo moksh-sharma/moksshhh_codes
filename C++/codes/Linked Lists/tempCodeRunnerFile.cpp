@@ -1,0 +1,1 @@
+element != tail->next->data

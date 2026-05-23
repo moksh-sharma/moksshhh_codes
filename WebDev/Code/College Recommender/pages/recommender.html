@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Get personalized engineering college recommendations based on your JEE percentile, board marks, budget, and location preferences.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <title>Get Recommendations - College Recommender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="logo">🎓 College Recommender</a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="explore.html">Explore Colleges</a></li>
+            <li><a href="recommender.html" class="active">Get Recommendations</a></li>
+            <li><a href="compare.html">Compare</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>🎯 Get Personalized Recommendations</h1>
+            <p>Enter your preferences to find colleges that match your profile</p>
+        </div>
+
+        <!-- Preferences Form -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Enter Your Preferences</h2>
+            </div>
+            <form id="recommendForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jeePercentile">JEE Main Percentile *</label>
+                        <input type="number" id="jeePercentile" class="form-control" placeholder="e.g., 85" min="0"
+                            max="100" step="0.1" required>
+                        <small class="text-muted">Enter your JEE Main percentile (0-100)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="boardPercentage">12th Board Percentage</label>
+                        <input type="number" id="boardPercentage" class="form-control" placeholder="e.g., 90" min="0"
+                            max="100" step="0.1">
+                        <small class="text-muted">Enter your 12th board percentage</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="budget">Maximum Annual Budget (₹)</label>
+                        <input type="number" id="budget" class="form-control" placeholder="e.g., 500000" min="0"
+                            step="10000">
+                        <small class="text-muted">Enter max tuition you can afford per year</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="region">Preferred Region</label>
+                        <select id="region" class="form-control">
+                            <option value="">Any Region</option>
+                            <option value="North">North India</option>
+                            <option value="South">South India</option>
+                            <option value="East">East India</option>
+                            <option value="West">West India</option>
+                            <option value="Central">Central India</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Branches</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="branch" value="Computer Science">
+                            <span>Computer Science</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="branch" value="Electronics">
+                            <span>Electronics</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="branch" value="Electrical">
+                            <span>Electrical</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="branch" value="Mechanical">
+                            <span>Mechanical</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="branch" value="Civil">
+                            <span>Civil</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="branch" value="IT">
+                            <span>Information Technology</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>College Type Preference</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="type" value="IIT" checked>
+                            <span>IITs</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="type" value="NIT" checked>
+                            <span>NITs</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="type" value="IIIT" checked>
+                            <span>IIITs</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="type" value="State" checked>
+                            <span>State Colleges</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="type" value="Private" checked>
+                            <span>Private Universities</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="text-center mt-20">
+                    <button type="submit" class="btn btn-primary">🔍 Find My Colleges</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <p>Finding your perfect college matches...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="hidden">
+            <h2 class="section-title">Your Top College Matches</h2>
+            <div class="results-summary" id="resultsSummary"></div>
+            <div id="resultsContainer"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2024 College Recommender. Made with ❤️ for students.</p>
+        </div>
+    </footer>
+
+    <script src="../js/colleges-data.js"></script>
+    <script>
+        // Compare list storage functions
+        function getCompareList() {
+            const list = localStorage.getItem('compare_list');
+            return list ? JSON.parse(list) : [];
+        }
+
+        function saveCompareList(colleges) {
+            localStorage.setItem('compare_list', JSON.stringify(colleges));
+        }
+
+        function addToCompare(collegeName) {
+            const list = getCompareList();
+            if (!list.includes(collegeName) && list.length < 4) {
+                list.push(collegeName);
+                saveCompareList(list);
+                return { success: true, message: 'Added to compare' };
+            } else if (list.includes(collegeName)) {
+                return { success: false, message: 'Already in compare list' };
+            }
+            return { success: false, message: 'Maximum 4 colleges can be compared' };
+        }
+
+        function removeFromCompare(collegeName) {
+            let list = getCompareList();
+            list = list.filter(c => c !== collegeName);
+            saveCompareList(list);
+        }
+
+        // Recommendation Engine
+        class CollegeRecommender {
+            constructor(colleges) {
+                this.colleges = colleges;
+            }
+
+            getRecommendations(preferences) {
+                let results = this.colleges.map(college => {
+                    const score = this.calculateMatchScore(college, preferences);
+                    const category = this.categorizeCollege(college, preferences);
+                    const reasons = this.getMatchReasons(college, preferences);
+
+                    return {
+                        ...college,
+                        matchScore: score,
+                        category: category,
+                        reasons: reasons
+                    };
+                });
+
+                // Filter by college type
+                if (preferences.types && preferences.types.length > 0) {
+                    results = results.filter(c => preferences.types.includes(c.type));
+                }
+
+                // Filter by region
+                if (preferences.region) {
+                    results = results.filter(c => c.location === preferences.region);
+                }
+
+                // Filter by budget
+                if (preferences.budget) {
+                    results = results.filter(c => c.tuition <= preferences.budget);
+                }
+
+                // Filter by branches
+                if (preferences.branches && preferences.branches.length > 0) {
+                    results = results.filter(c =>
+                        preferences.branches.some(branch => c.majors.includes(branch))
+                    );
+                }
+
+                // Sort by match score
+                results.sort((a, b) => b.matchScore - a.matchScore);
+
+                return results.slice(0, 15);
+            }
+
+            calculateMatchScore(college, preferences) {
+                let score = 0;
+                const weights = {
+                    jee: 40,
+                    board: 15,
+                    budget: 20,
+                    location: 10,
+                    branch: 15
+                };
+
+                // JEE Score Match (40 points max)
+                if (preferences.jeePercentile) {
+                    const jeeDiff = Math.abs(college.jee_percentile - preferences.jeePercentile);
+                    if (jeeDiff <= 1) score += weights.jee;
+                    else if (jeeDiff <= 3) score += weights.jee * 0.85;
+                    else if (jeeDiff <= 5) score += weights.jee * 0.70;
+                    else if (jeeDiff <= 8) score += weights.jee * 0.50;
+                    else if (jeeDiff <= 12) score += weights.jee * 0.30;
+                    else if (jeeDiff <= 15) score += weights.jee * 0.15;
+                }
+
+                // Board Percentage Match (15 points max)
+                if (preferences.boardPercentage) {
+                    const boardDiff = Math.abs(college.board_percentage - preferences.boardPercentage);
+                    if (boardDiff <= 2) score += weights.board;
+                    else if (boardDiff <= 5) score += weights.board * 0.75;
+                    else if (boardDiff <= 8) score += weights.board * 0.50;
+                    else if (boardDiff <= 12) score += weights.board * 0.25;
+                }
+
+                // Budget Match (20 points max)
+                if (preferences.budget && college.tuition <= preferences.budget) {
+                    const budgetRatio = college.tuition / preferences.budget;
+                    if (budgetRatio <= 0.5) score += weights.budget;
+                    else if (budgetRatio <= 0.7) score += weights.budget * 0.85;
+                    else if (budgetRatio <= 0.85) score += weights.budget * 0.70;
+                    else score += weights.budget * 0.50;
+                }
+
+                // Location Match (10 points)
+                if (preferences.region && college.location === preferences.region) {
+                    score += weights.location;
+                } else if (!preferences.region) {
+                    score += weights.location * 0.5;
+                }
+
+                // Branch Match (15 points max)
+                if (preferences.branches && preferences.branches.length > 0) {
+                    const matchingBranches = preferences.branches.filter(b => college.majors.includes(b));
+                    const branchMatchRatio = matchingBranches.length / preferences.branches.length;
+                    score += weights.branch * branchMatchRatio;
+                } else {
+                    score += weights.branch * 0.5;
+                }
+
+                // Bonus for college tier
+                if (college.type === 'IIT') score += 5;
+                else if (college.type === 'NIT' || college.type === 'IIIT') score += 3;
+
+                return Math.round(Math.min(score, 100));
+            }
+
+            categorizeCollege(college, preferences) {
+                if (!preferences.jeePercentile) return 'match';
+
+                const diff = college.jee_percentile - preferences.jeePercentile;
+
+                if (diff > 5) return 'reach';
+                if (diff < -5) return 'safety';
+                return 'match';
+            }
+
+            getMatchReasons(college, preferences) {
+                const reasons = [];
+
+                if (preferences.jeePercentile) {
+                    const diff = college.jee_percentile - preferences.jeePercentile;
+                    if (Math.abs(diff) <= 2) {
+                        reasons.push(`Your JEE percentile (${preferences.jeePercentile}%) closely matches the cutoff (${college.jee_percentile}%)`);
+                    } else if (diff > 2) {
+                        reasons.push(`Cutoff (${college.jee_percentile}%) is ${diff.toFixed(1)}% higher - challenging but possible with good rank`);
+                    } else {
+                        reasons.push(`Your percentile exceeds the cutoff by ${Math.abs(diff).toFixed(1)}% - high admission chances`);
+                    }
+                }
+
+                if (preferences.budget && college.tuition <= preferences.budget) {
+                    const savings = preferences.budget - college.tuition;
+                    if (savings > 100000) {
+                        reasons.push(`₹${(savings / 100000).toFixed(1)}L under budget - affordable option`);
+                    } else {
+                        reasons.push(`Within your budget at ₹${(college.tuition / 100000).toFixed(1)}L/year`);
+                    }
+                }
+
+                if (preferences.region && college.location === preferences.region) {
+                    reasons.push(`Located in your preferred ${college.location} region`);
+                }
+
+                if (preferences.branches && preferences.branches.length > 0) {
+                    const matching = preferences.branches.filter(b => college.majors.includes(b));
+                    if (matching.length > 0) {
+                        reasons.push(`Offers your preferred: ${matching.join(', ')}`);
+                    }
+                }
+
+                // Placement info
+                if (college.placements) {
+                    reasons.push(`Average placement: ₹${(college.placements.avg / 100000).toFixed(1)}L | Highest: ₹${(college.placements.highest / 100000).toFixed(1)}L`);
+                }
+
+                return reasons;
+            }
+        }
+
+        // Initialize - wait for data to load
+        let recommender = null;
+
+        window.addEventListener('collegesDataLoaded', () => {
+            recommender = new CollegeRecommender(collegesData);
+
+            // Handle URL params (from quick form)
+            const params = new URLSearchParams(window.location.search);
+            const jee = params.get('jee');
+            const region = params.get('region');
+
+            if (jee) {
+                document.getElementById('jeePercentile').value = jee;
+            }
+            if (region) {
+                document.getElementById('region').value = region;
+            }
+
+            // Auto-submit if jee param provided
+            if (jee) {
+                document.getElementById('recommendForm').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Form submission
+        document.getElementById('recommendForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Check if data is loaded
+            if (!recommender) {
+                alert('Please wait, college data is still loading...');
+                return;
+            }
+
+            const preferences = {
+                jeePercentile: parseFloat(document.getElementById('jeePercentile').value),
+                boardPercentage: parseFloat(document.getElementById('boardPercentage').value) || null,
+                budget: parseInt(document.getElementById('budget').value) || null,
+                region: document.getElementById('region').value || null,
+                branches: Array.from(document.querySelectorAll('input[name="branch"]:checked')).map(cb => cb.value),
+                types: Array.from(document.querySelectorAll('input[name="type"]:checked')).map(cb => cb.value)
+            };
+
+            // Show loader
+            document.getElementById('loader').style.display = 'block';
+            document.getElementById('resultsSection').classList.add('hidden');
+
+            // Simulate processing delay
+            setTimeout(() => {
+                const results = recommender.getRecommendations(preferences);
+                displayResults(results, preferences);
+            }, 800);
+        });
+
+        function displayResults(results, preferences) {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('resultsSection').classList.remove('hidden');
+
+            // Summary
+            const summary = document.getElementById('resultsSummary');
+            const reachCount = results.filter(r => r.category === 'reach').length;
+            const matchCount = results.filter(r => r.category === 'match').length;
+            const safetyCount = results.filter(r => r.category === 'safety').length;
+
+            summary.innerHTML = `
+                <div class="summary-stats">
+                    <div class="summary-item reach">
+                        <span class="count">${reachCount}</span>
+                        <span class="label">Reach</span>
+                    </div>
+                    <div class="summary-item match">
+                        <span class="count">${matchCount}</span>
+                        <span class="label">Match</span>
+                    </div>
+                    <div class="summary-item safety">
+                        <span class="count">${safetyCount}</span>
+                        <span class="label">Safety</span>
+                    </div>
+                </div>
+            `;
+
+            // Results cards
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = '';
+
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <h3>No colleges found matching your criteria</h3>
+                        <p>Try adjusting your preferences or increasing your budget</p>
+                    </div>
+                `;
+                return;
+            }
+
+            results.forEach((college, index) => {
+                const card = document.createElement('div');
+                card.className = `result-card fade-in ${college.category}`;
+                card.style.animationDelay = `${index * 0.1}s`;
+
+                const compareList = getCompareList();
+                const isInCompare = compareList.includes(college.name);
+
+                card.innerHTML = `
+                    <div class="result-header">
+                        <div class="result-title">
+                            <span class="rank">#${index + 1}</span>
+                            <h3>${college.name}</h3>
+                            <span class="college-badge ${college.type}">${college.type}</span>
+                            <span class="category-badge ${college.category}">${college.category}</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-value">${college.matchScore}</span>
+                            <span class="score-label">Match Score</span>
+                        </div>
+                    </div>
+                    <div class="result-body">
+                        <div class="result-details">
+                            <div class="detail-row">
+                                <span class="detail-icon">📍</span>
+                                <span>${college.city}, ${college.location} India</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">📊</span>
+                                <span>JEE Cutoff: ${college.jee_percentile}%</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">💰</span>
+                                <span>Tuition: ₹${(college.tuition / 100000).toFixed(1)}L/year</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">📈</span>
+                                <span>Acceptance: ${(college.acceptance_rate * 100).toFixed(1)}%</span>
+                            </div>
+                        </div>
+                        <div class="result-reasons">
+                            <h4>Why This College?</h4>
+                            <ul>
+                                ${college.reasons.map(r => `<li>${r}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="result-footer">
+                        <div class="branches">
+                            ${college.majors.slice(0, 4).map(m => `<span class="branch-tag">${m}</span>`).join('')}
+                            ${college.majors.length > 4 ? `<span class="branch-tag">+${college.majors.length - 4} more</span>` : ''}
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn btn-small btn-secondary compare-btn ${isInCompare ? 'added' : ''}" 
+                                    onclick="toggleCompare('${college.name}', this)">
+                                ${isInCompare ? '✓ In Compare' : '+ Compare'}
+                            </button>
+                            <a href="explore.html?college=${encodeURIComponent(college.name)}" class="btn btn-small btn-primary">View Details</a>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            // Scroll to results
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleCompare(collegeName, btn) {
+            const result = addToCompare(collegeName);
+
+            if (result.success) {
+                btn.textContent = '✓ In Compare';
+                btn.classList.add('added');
+            } else {
+                if (result.message === 'Already in compare list') {
+                    removeFromCompare(collegeName);
+                    btn.textContent = '+ Compare';
+                    btn.classList.remove('added');
+                } else {
+                    alert(result.message);
+                }
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            document.querySelector('.hamburger').classList.toggle('active');
+        }
+    </script>
+
+    <style>
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .summary-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--bg-card);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-item {
+            text-align: center;
+        }
+
+        .summary-item .count {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .summary-item .label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .summary-item.reach .count {
+            color: #ef4444;
+        }
+
+        .summary-item.match .count {
+            color: var(--success);
+        }
+
+        .summary-item.safety .count {
+            color: #3b82f6;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-accent);
+        }
+
+        .result-card.reach {
+            border-left: 4px solid #ef4444;
+        }
+
+        .result-card.match {
+            border-left: 4px solid var(--success);
+        }
+
+        .result-card.safety {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            background: rgba(255, 75, 92, 0.05);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .result-title h3 {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .match-score {
+            text-align: center;
+            background: rgba(255, 75, 92, 0.1);
+            padding: 15px 25px;
+            border-radius: 15px;
+        }
+
+        .score-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .result-body {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            padding: 25px;
+        }
+
+        .result-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .detail-icon {
+            font-size: 1.2rem;
+        }
+
+        .result-reasons h4 {
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .result-reasons ul {
+            list-style: none;
+        }
+
+        .result-reasons li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-reasons li:last-child {
+            border-bottom: none;
+        }
+
+        .result-reasons li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+
+        .result-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background: rgba(0, 0, 0, 0.2);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .branches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .branch-tag {
+            background: rgba(255, 75, 92, 0.15);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .compare-btn.added {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            background: var(--bg-card);
+            border-radius: 20px;
+        }
+
+        .no-results h3 {
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .result-body {
+                grid-template-columns: 1fr;
+            }
+
+            .result-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .result-title {
+                justify-content: center;
+            }
+
+            .summary-stats {
+                flex-direction: row;
+                gap: 20px;
+            }
+
+            .summary-item .count {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</body>
+
+</html>

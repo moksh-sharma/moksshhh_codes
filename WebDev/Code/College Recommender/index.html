@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Find your perfect engineering college in India. Get personalized recommendations based on JEE scores, budget, and preferences. Compare 200+ colleges including IITs, NITs, and more.">
+    <meta name="keywords"
+        content="college recommender, JEE colleges, engineering colleges India, IIT, NIT, IIIT, college comparison, JEE Main">
+    <meta name="author" content="College Recommender">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="College Recommender - Find Your Perfect Engineering College">
+    <meta property="og:description"
+        content="Get personalized engineering college recommendations based on your JEE score and preferences.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/121212/ff4b5c?text=College+Recommender">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="College Recommender - Find Your Perfect Engineering College">
+    <meta name="twitter:description"
+        content="Get personalized engineering college recommendations based on your JEE score and preferences.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+
+    <title>College Recommender - Find Your Perfect Engineering College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">🎓 College Recommender</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="pages/explore.html">Explore Colleges</a></li>
+            <li><a href="pages/recommender.html">Get Recommendations</a></li>
+            <li><a href="pages/compare.html">Compare</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your <span class="highlight">Perfect</span> Engineering College</h1>
+            <p>Get personalized college recommendations based on your JEE score, preferences, and budget</p>
+            <div class="hero-buttons">
+                <a href="pages/recommender.html" class="btn btn-primary">Get Recommendations</a>
+                <a href="pages/explore.html" class="btn btn-secondary">Explore Colleges</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Colleges</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Branches</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Regions</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why Use Our Recommender?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Personalized Matching</h3>
+                <p>Get college recommendations tailored to your JEE percentile, board marks, and preferences</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Budget-Friendly Options</h3>
+                <p>Filter colleges based on your budget and find scholarships opportunities</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>Location Preferences</h3>
+                <p>Find colleges in your preferred region - North, South, East, West, or Central India</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Compare Colleges</h3>
+                <p>Compare multiple colleges side-by-side on key metrics like placements and fees</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Colleges Preview -->
+    <section class="top-colleges">
+        <h2 class="section-title">Top Engineering Colleges</h2>
+        <div class="colleges-grid" id="topCollegesGrid">
+            <!-- Populated by JavaScript -->
+        </div>
+        <div class="text-center">
+            <a href="pages/explore.html" class="btn btn-primary">View All Colleges</a>
+        </div>
+    </section>
+
+    <!-- Quick Recommendation CTA -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Find Your College?</h2>
+            <p>Enter your JEE percentile and preferences to get instant personalized recommendations</p>
+            <form class="quick-form" id="quickRecommendForm">
+                <input type="number" id="quickJeeScore" placeholder="JEE Percentile (e.g., 85)" min="0" max="100"
+                    step="0.1" required>
+                <select id="quickRegion">
+                    <option value="">Any Region</option>
+                    <option value="North">North India</option>
+                    <option value="South">South India</option>
+                    <option value="East">East India</option>
+                    <option value="West">West India</option>
+                    <option value="Central">Central India</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Find Colleges →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🎓 College Recommender</h3>
+                <p>Helping students find their perfect engineering college since 2024</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="pages/explore.html">Explore Colleges</a></li>
+                    <li><a href="pages/recommender.html">Get Recommendations</a></li>
+                    <li><a href="pages/compare.html">Compare Colleges</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">JEE Preparation Tips</a></li>
+                    <li><a href="#">Admission Process</a></li>
+                    <li><a href="#">Scholarships</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="currentYear">2024</span> College Recommender. Made with ❤️ for students.</p>
+        </div>
+    </footer>
+    <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+
+    <script src="js/colleges-data.js"></script>
+    <script>
+        // Display top 6 colleges - wait for data to load
+        window.addEventListener('collegesDataLoaded', function () {
+            const topColleges = collegesData.slice(0, 6);
+            const grid = document.getElementById('topCollegesGrid');
+
+            topColleges.forEach(college => {
+                const card = document.createElement('div');
+                card.className = 'college-card';
+                card.innerHTML = `
+                    <div class="college-badge ${college.type}">${college.type}</div>
+                    <h3>${college.name}</h3>
+                    <div class="college-info">
+                        <p><span>📍</span> ${college.location} India</p>
+                        <p><span>📊</span> JEE Cutoff: ${college.jee_percentile}%</p>
+                        <p><span>💰</span> ₹${(college.tuition / 100000).toFixed(1)}L/year</p>
+                    </div>
+                    <a href="pages/explore.html?college=${encodeURIComponent(college.name)}" class="btn btn-small">View Details</a>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Quick form submission
+            document.getElementById('quickRecommendForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const jee = document.getElementById('quickJeeScore').value;
+                const region = document.getElementById('quickRegion').value;
+                window.location.href = `pages/recommender.html?jee=${jee}&region=${region}`;
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            document.querySelector('.hamburger').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

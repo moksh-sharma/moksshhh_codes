@@ -1,0 +1,33 @@
+{
+    "name": "cache-digitech-mail-admin",
+    "version": "1.0.0",
+    "description": "Admin application to read and search Outlook emails from Microsoft 365 tenant",
+    "private": true,
+    "workspaces": [
+        "apps/*"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "dev:backend": "npm run dev --workspace=apps/backend",
+        "dev:frontend": "npm run dev --workspace=apps/frontend",
+        "build": "npm run build --workspaces",
+        "build:backend": "npm run build --workspace=apps/backend",
+        "build:frontend": "npm run build --workspace=apps/frontend",
+        "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+        "start:backend": "npm run start:prod --workspace=apps/backend",
+        "start:frontend": "npm run start --workspace=apps/frontend",
+        "lint": "npm run lint --workspaces",
+        "test": "npm run test --workspaces",
+        "prisma:generate": "npm run prisma:generate --workspace=apps/backend",
+        "prisma:migrate": "npm run prisma:migrate --workspace=apps/backend",
+        "prisma:studio": "npm run prisma:studio --workspace=apps/backend"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "author": "Cache Digitech",
+    "license": "MIT"
+}

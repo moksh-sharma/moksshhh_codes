@@ -1,0 +1,5 @@
+file=open("story.txt.txt","w")
+file.write("this is me")
+file.close()
+file=open("story.txt.txt","r")
+print(file.read())

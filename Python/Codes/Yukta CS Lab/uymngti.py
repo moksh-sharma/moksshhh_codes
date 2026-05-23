@@ -1,0 +1,5 @@
+file=open("lol.txt","w")
+file.write("hrelelelel")
+file.close()
+file=open("lol.txt","r")
+print(file.read())

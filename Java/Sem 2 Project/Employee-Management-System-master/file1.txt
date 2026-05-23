@@ -1,0 +1,6 @@
+Employee ID       >>> 1
+Employee Name     >>> moksh
+Employee Contact  >>> 23
+Email Information >>> sad
+Employee position >>> sd
+Employee Salary   >>> 23

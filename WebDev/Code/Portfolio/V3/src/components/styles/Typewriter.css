@@ -1,0 +1,24 @@
+.typewriter {
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 1.2em;
+}
+
+.typewriter-text {
+  color: var(--accentColor, #14b8a6);
+}
+
+.typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: currentColor;
+  animation: typewriter-blink 0.9s step-end infinite;
+}
+
+@keyframes typewriter-blink {
+  50% {
+    opacity: 0;
+  }
+}

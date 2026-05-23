@@ -1,0 +1,2059 @@
+<!-- npx @tailwindcss/cli -i ./input.css -o ./output.css --watch -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moksh Sharma</title>
+  <link rel="stylesheet" href="font.css" />
+  <link rel="stylesheet" href="output.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/x-icon" href="/assets/icons/Untitled.ico">
+  <!-- Custom Carousel CSS -->
+
+
+  <style>
+    * {
+      /* Hide cursor on entire screen */
+      cursor: none !important;
+    }
+
+    @keyframes fin {
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    #ms-text {
+      animation: fin 5s ease;
+    }
+
+    #svg {
+      stroke: white;
+      fill-opacity: 0;
+      stroke-width: 3px;
+      stroke-dasharray: 4500;
+      stroke-dashoffset: 4500;
+      /* Remove auto animation - will be triggered by JavaScript */
+    }
+
+    #svg.animate {
+      animation: draw 10s ease infinite;
+    }
+
+    @keyframes draw {
+      0% {
+        stroke-dashoffset: 4500;
+      }
+
+      50% {
+        stroke-dashoffset: 0;
+      }
+
+      100% {
+        stroke-dashoffset: -4500;
+      }
+    }
+
+    #footer-svg {
+      stroke-dasharray: 4500;
+      stroke-dashoffset: 4500;
+    }
+
+    #footer-svg.animate {
+      animation: drawFooter 5s linear infinite;
+    }
+
+    @keyframes drawFooter {
+      0% {
+        stroke-dashoffset: 4500;
+      }
+
+      50% {
+        stroke-dashoffset: 0;
+      }
+
+      100% {
+        stroke-dashoffset: -4500;
+      }
+    }
+
+    #typewriter-text::after {
+      content: '<';
+      display: inline-block;
+      margin-left: 4px;
+      color: rgb(255, 255, 255);
+      /* or your preferred caret color */
+      animation: slide-fade 1s ease-in-out infinite;
+    }
+
+    @keyframes slide-fade {
+      0% {
+        opacity: 1;
+        transform: translateX(0px);
+      }
+
+      50% {
+        opacity: 0;
+        transform: translateX(2px);
+        /* slight slide to right */
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0px);
+      }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        clip-path: inset(100% 100% 100% 100%);
+      }
+
+      to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes drawLine {
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .blockan {
+      animation: appear linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    /* Enhanced scroll animations for works section */
+    .work-item-left {
+      animation: slideInLeft linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .work-item-right {
+      animation: slideInRight linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .work-content-left {
+      animation: slideInLeft linear;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+
+    .work-content-right {
+      animation: slideInRight linear;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+
+    .work-image {
+      animation: scaleIn linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .work-title {
+      animation: slideInUp linear;
+      animation-timeline: view();
+      animation-range: entry 20% cover 60%;
+    }
+
+    .work-description {
+      animation: slideInUp linear;
+      animation-timeline: view();
+      animation-range: entry 30% cover 70%;
+    }
+
+    .work-tags {
+      animation: slideInUp linear;
+      animation-timeline: view();
+      animation-range: entry 40% cover 80%;
+    }
+
+    /* .work-line {
+      animation: drawLine linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    } */
+
+    .work-dot {
+      animation: fadeInScale linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .section-title {
+      animation: scaleIn linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0a0a0a;
+
+    }
+
+    .cursor {
+      pointer-events: none;
+
+      position: fixed;
+      display: block;
+      border-radius: 0;
+      mix-blend-mode: difference;
+      z-index: 9999999999999999;
+    }
+
+    .circle {
+      position: absolute;
+      display: block;
+      width: 20px;
+      height: 20px;
+      border-radius: 25px;
+      background-color: #fff;
+    }
+
+    /* Custom Carousel Styles */
+    .custom-carousel {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-wrapper {
+      display: flex;
+      transition: transform 0.5s ease;
+      align-items: stretch;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    /* Equal height cards for Experience and Achievements */
+    .my-carousel-experience .carousel-slide>div,
+    .my-carousel-achievements .carousel-slide>div {
+      min-height: 320px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .my-carousel-experience .testimonial-text,
+    .my-carousel-achievements .testimonial-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .carousel-button-next,
+    .carousel-button-prev {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #1788ae;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      border-radius: 50%;
+    }
+
+    .carousel-button-next:hover,
+    .carousel-button-prev:hover {
+      background-color: rgba(23, 136, 174, 0.1);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .carousel-button-next {
+      right: 10px;
+    }
+
+    .carousel-button-prev {
+      left: 10px;
+    }
+
+    .carousel-button-next::after {
+      content: '❯';
+    }
+
+    .carousel-button-prev::after {
+      content: '❮';
+    }
+
+    .carousel-pagination {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .carousel-pagination-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(35, 185, 235, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-pagination-bullet:hover {
+      background-color: rgba(35, 185, 235, 0.8);
+      transform: scale(1.2);
+    }
+
+    .carousel-pagination-bullet.active {
+      background-color: #23b9eb;
+      transform: scale(1.3);
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+
+      .carousel-button-next,
+      .carousel-button-prev {
+        width: 36px;
+        height: 36px;
+        font-size: 1.5rem;
+      }
+
+      .carousel-button-next {
+        right: 5px;
+      }
+
+      .carousel-button-prev {
+        left: 5px;
+      }
+
+      .carousel-pagination-bullet {
+        width: 10px;
+        height: 10px;
+      }
+    }
+
+    .loader-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .loader-container.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00bfff;
+      text-align: center;
+      line-height: 1.2;
+      padding-bottom: 20px;
+
+      /* margin-bottom: 2rem; */
+      animation: logoGlow 2s ease-in-out infinite alternate;
+    }
+
+    .loader-text {
+      font-size: 1.5rem;
+      color: #ffffff;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.5s forwards;
+    }
+
+    .progress-bar {
+
+      width: 500px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #24829a, #149cc9, #00bfff);
+      border-radius: 5px;
+      width: 0%;
+      animation: progressFill 5s linear forwards;
+    }
+
+    .progress-text {
+      color: #00bfff;
+      font-size: 1rem;
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    .loading-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 1rem;
+      animation: fadeIn 0.8s ease 1s forwards;
+
+
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #00bfff;
+      border-radius: 50%;
+      animation: dotBounce 1.4s ease-in-out infinite both;
+
+
+
+    }
+
+
+    .dot:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+
+
+    .dot:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0s;
+    }
+
+    @keyframes logoGlow {
+      0% {
+        text-shadow: 0 0 20px rgb(23, 136, 174);
+        transform: scale(1);
+      }
+
+      100% {
+        text-shadow: 0 0 30px rgb(23, 136, 174), 0 0 40px rgba(23, 136, 174, 0.3);
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes progressFill {
+      0% {
+        width: 0%;
+      }
+
+      100% {
+        width: 100%;
+      }
+    }
+
+    @keyframes dotBounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+      }
+
+
+      40% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+    }
+
+
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) translateX(0) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-100px) translateX(100px) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Additional Loading Animations */
+    .spinner-ring {
+      position: absolute;
+      top: 20%;
+      right: 15%;
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(23, 136, 174, 0.1);
+      border-top: 4px solid #00bfff;
+      border-radius: 50%;
+      animation: spin 2s linear infinite;
+    }
+
+    .spinner-dots {
+      position: absolute;
+      top: 25%;
+      left: 10%;
+      display: flex;
+      gap: 8px;
+    }
+
+    .spinner-dot {
+      width: 16px;
+      height: 16px;
+      background: #00bfff;
+      border-radius: 50%;
+      animation: wave 1.4s ease-in-out infinite;
+    }
+
+    .spinner-dot:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .spinner-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .spinner-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .spinner-dot:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+
+    .pulsing-circle {
+      position: absolute;
+      bottom: 20%;
+      left: 15%;
+      width: 80px;
+      height: 80px;
+      border: 2px solid #00bfff;
+      border-radius: 50%;
+      animation: pulse-ring 2.5s ease-in-out infinite;
+    }
+
+    .pulsing-circle::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      background: #00bfff;
+      border-radius: 50%;
+      animation: pulse-center 2.5s ease-in-out infinite;
+    }
+
+    .floating-squares {
+      position: absolute;
+      bottom: 18%;
+      right: 20%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .floating-square {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(45deg, #1788ae, #00bfff);
+      border-radius: 2px;
+      animation: float-square 3s ease-in-out infinite;
+    }
+
+    .floating-square:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .floating-square:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .floating-square:nth-child(3) {
+      animation-delay: 1s;
+    }
+
+    .loading-wave {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      height: 40px;
+      background: linear-gradient(to top, #1595b6, #1eacdb, #00bfff);
+      border-radius: 2px;
+      animation: wave-height 1.2s ease-in-out infinite;
+    }
+
+    .wave-bar:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .wave-bar:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
+    .wave-bar:nth-child(5) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes wave {
+
+      0%,
+      60%,
+      100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+
+      30% {
+        transform: scale(1.3);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.2);
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse-center {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.5);
+      }
+    }
+
+    @keyframes float-square {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(180deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes wave-height {
+
+      0%,
+      100% {
+        transform: scaleY(0.5);
+      }
+
+      50% {
+        transform: scaleY(1.5);
+      }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .loader-logo {
+        font-size: clamp(1.2rem, 5vw, 2.5rem);
+        padding: 0 0.5rem;
+        line-height: 1.1;
+      }
+
+      .loader-text {
+        font-size: 1rem;
+        text-align: center;
+        padding: 0 2rem;
+      }
+
+      .progress-bar {
+        width: 250px;
+      }
+    }
+
+    /* Extra small screens */
+    @media (max-width: 480px) {
+      .loader-logo {
+        font-size: 1.5rem;
+        word-break: break-word;
+        hyphens: auto;
+        padding-bottom: 20px;
+
+      }
+    }
+
+    /* Floating Dots Background */
+    .floating-dots {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-dots .dot {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.715);
+      border-radius: 50%;
+      animation: floatDot linear infinite;
+    }
+
+    @keyframes floatDot {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.6;
+      }
+
+      90% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+
+</head>
+
+<body class=" text-white font-['Nunito']  cursor-none">
+
+  <!-- Floating Dots Background -->
+  <div class="floating-dots" id="floating-dots"></div>
+
+  <!-- Loading Screen -->
+  <div class="loader-container" id="loader">
+
+
+    <div class="loader-logo">A Website restricted by Developer due to incomplete payments of Development.</div>
+    <div class="loader-text">If you are Rich, please contact the developer and make the payment by 30th February. After
+      this date, all data will be
+      lost.</div>
+
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="progress-text" id="progressText">0%</div>
+
+    <div class="loading-dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+  </div>
+
+  <div class="cursor after:none  ">
+
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="flex flex-col justify-between h-screen" id="ms-text">
+    <header class="z-10 pointer-events-none flex items-center justify-between w-full px-4 mt-4 max-w-screen-xl mx-auto">
+
+      <img src="assets/images/image.png" alt="" class="rounded-full bg-white p-1" width="100" height="100"
+        style="box-shadow: 0 0 20px rgb(255, 255, 255);">
+      </svg>
+      <div class="flex gap-4 pointer-events-auto">
+
+        <a href="tel:9870306895"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="feather feather-phone">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
+          </svg></a>
+        <a href="https://wa.me/9870306895?text=Hi, How are you?" target="_blank">
+          <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="whatsapp"
+            class="svg-inline--fa fa-whatsapp fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" viewBox="0 0 448 512">
+            <path fill="currentColor"
+              d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z">
+            </path>
+          </svg>
+        </a>
+      </div>
+    </header>
+    <div class="absolute inset-0 hidden md:block" id="wrapper-canvas"></div>
+    <div class="flex -mt-10 relative">
+      <div class="w-full px-4 max-w-screen-xl mx-auto loading-page">
+        <svg id="svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg"
+          class="pointer-events-none absolute top-0 left-1/2 -translate-y-[80px] sm:-translate-y-[180px] -translate-x-1/2 w-[300px] sm:w-[400px] md:w-[650px]">
+          <path
+            d="M -1.369 499.067 L -1.369 2.068 L 194.679 2.068 L 248.813 305.066 L 302.583 2.068 L 500.458 2.068 L 500.458 499.067 L 382.682 499.067 L 382.682 141.002 L 308.798 499.067 C 314.922 283.183 201.788 196.95 193.217 499.067 L 114.944 141.002 L 114.944 499.067 L -1.369 499.067 Z"
+            style="fill-rule: nonzero; paint-order: fill; stroke-linecap: square; stroke-miterlimit: 1; fill: rgb(255, 255, 255); stroke-width: 20px; stroke: url(&quot;#gradient-0&quot;); fill-opacity: 0;"
+            id="object-0" transform="matrix(1, 0, 0, 1, -1.1368683772161603e-13, -5.684341886080802e-14)" />
+
+          <defs>
+            <radialGradient gradientUnits="userSpaceOnUse" cx="249.544" cy="250.567" r="250.913" id="gradient-0">
+              <stop offset="0" style="stop-color: rgb(0% 56.863% 100%)" />
+              <stop offset="1" style="stop-color: rgb(0% 35.687% 59.403%)" />
+            </radialGradient>
+          </defs>
+        </svg>
+        <div class="relative ml-4 md:ml-12">
+          <h1 class="pointer-events-none text-4xl md:text-[64px] font-['Spartan'] mr-12">
+            MOKSH SHARMA
+          </h1>
+          <p id="typewriter-text"
+            class="pointer-events-none font-['Merriweather'] italic my-4 md:my-8 text-2xl motion-preset-typewriter-[24]">
+          </p>
+          <a href="assets/Moksh Resume.pdf">
+            <button
+              class="bg-[#4595eb] py-2 px-5 rounded font-extrabold bg-gradient-to-l from-[#1595b6] to-[#1f2667e6] relative hover:scale-110 ease-in-out duration-100 group">
+              Download Resume
+
+
+              <svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#"
+                xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg"
+                xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+                xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" x="0px" y="0px" width="44"
+                height="44" viewBox="0 0 100 100"
+                class="absolute top-1/2 -translate-y-1/2 -right-7 group-hover:-right-8 ease-in-out duration-100 animate-pulse">
+                <g transform="translate(0,-952.36218)">
+                  <path style="
+                        text-indent: 0;
+                        text-transform: none;
+                        direction: ltr;
+                        baseline-shift: baseline;
+                        color: #000000;
+                        enable-background: accumulate;
+                      "
+                    d="m 88.999835,1002.3621 c 0,-0.4628 -0.2799,-1.0773 -0.5639,-1.3755 l -15.9997,-17.00026 c -0.747,-0.7723 -1.9572,-0.8618 -2.8281,-0.078 -0.7786,0.7007 -0.798,2.0673 -0.078,2.8282 l 12.8435,13.62516 -69.37347,0 c -1.1046,0 -2,0.8954 -2,2 0,1.1046 0.8954,2.0001 2,2.0001 l 69.37347,0 -12.8435,13.6252 c -0.7199,0.7608 -0.6688,2.0938 0.078,2.8281 0.7885,0.7752 2.0925,0.7062 2.8281,-0.078 l 15.9997,-17.0002 c 0.4701,-0.4611 0.556,-0.9052 0.5639,-1.3748 z"
+                    fill="#fff" fill-opacity="1" stroke="white" stroke-width="2" marker="none" visibility="visible"
+                    display="inline" overflow="visible" />
+                </g>
+              </svg>
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <ul class="ml-auto space-y-6 text-[#b0b2c3] absolute right-8">
+        <li>
+          <a href="https://www.linkedin.com/in/msam1113/" target="_blank">
+            <svg class="w-7 hover:text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+              <path fill="currentColor"
+                d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/moksh-sharma" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" class="w-7 hover:text-white">
+              <path fill="currentColor"
+                d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3 .7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3 .7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3 .7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" />
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a href="#contactms">
+            <svg class="w-7 hover:text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+              <path fill="currentColor"
+                d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div
+      class="relative self-center mt-8 after:content-[''] after:absolute after:w-[2px] after:h-5 after:bg-[#444] after:left-1/2 after:-translate-x-1/2 after:top-[100px]">
+      <a href="#works">
+        <button
+          class="bg-[#4595eb] py-2 px-5 rounded font-extrabold bg-gradient-to-l from-[#1595b6] to-[#1f2667e6] relative hover:scale-110 ease-in-out duration-100 group mb-20">
+          Get Started
+
+          <svg class="absolute left-1/2 -translate-x-1/2 top-11 animate-bounce" xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24">
+            <path
+              d="M14.293 13.293 13 14.586V7a1 1 0 0 0-2 0v7.586l-1.293-1.293a1 1 0 0 0-1.414 1.414l3 3a1 1 0 0 0 1.414 0l3-3a1 1 0 0 0-1.414-1.414z"
+              style="fill:#fff" />
+          </svg>
+        </button>
+      </a>
+    </div>
+  </section>
+
+  <!-- Works Section -->
+  <section class="max-w-screen-xl mx-auto px-4 relative pb-8 sm:pb-16   " id="works">
+    <h2 class="section-title text-3xl sm:text-[40px] sm:w-max relative z-10 font-bold px-4 py-2 mx-auto text-center
+          text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md">
+      Latest Works
+    </h2>
+
+
+
+    <div class="work-item-right flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
+      <div class="work-content-right order-2 sm:order-1 w-full">
+        <h3 class="work-title text-[rgb(255,204,0)] font-bold text-2xl md:text-4xl">
+          File Analyzer
+        </h3>
+        <span class="work-title text-[#ffcd04] text-base md:text-lg">(EMS)</span>
+        <p class="work-description text-justify text-sm md:text-base mt-2">
+          This project is a File Analyzer application that processes and analyzes various file types including PDFs,
+          images, Word
+          documents, and Excel files. It extracts text and metadata, performs content analysis, and generates
+          comprehensive reports.
+        </p>
+
+        <ul class="work-tags flex flex-wrap gap-2 mt-2">
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #HTML
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #CSS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #JavaScript
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #Flask
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #Python
+          </li>
+        </ul>
+      </div>
+      <div class="work-line h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block"></div>
+      <div
+        class="work-dot w-4 h-4 rounded-full border-[3px] border-[#ffcc00] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block">
+      </div>
+      <a href="https://github.com/moksh-sharma/FileAnalyzer"
+        class="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
+        <div
+          class="work-image flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200 sm:ml-auto">
+          <img class="max-w-[400px] w-full relative z-10 drop-shadow-[0_0px_60px_rgba(255,204,0,0.6)]"
+            src="./assets/images/dataanalyzer.webp" alt="" />
+          <span
+            class="flex group-hover:-top-14 ease-jump duration-200 text-black bg-[rgb(255,204,0)] sm:absolute left-1/2 sm:-translate-x-1/2 top-5 px-2 py-1 text-sm sm:text-base mt-2 rounded w-max items-center gap-1 after:hidden sm:after:block after:w-4 after:h-4 after:bg-inherit after:absolute after:left-1/2 after:-translate-x-1/2 after:rotate-45 after:-bottom-2">Github
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+
+
+
+
+    <div class="work-item-left flex flex-col sm:flex-row gap-4 mt-8 sm:gap-[80px] items-center sm:mt-20 relative">
+      <div class="work-line h-[1px] left-1/4 right-1/2 bg-[rgb(0,191,255)] absolute top-1/2 hidden sm:block"></div>
+      <div
+        class="work-dot w-4 h-4 rounded-full border-[3px] border-[rgb(255,0,0)] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block">
+      </div>
+      <a href="https://collegerecommenderapp.netlify.app/" class="flex w-full relative justify-center sm:justify-start">
+        <div class="work-image flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
+          <img class="max-w-[400px] w-full mr-auto relative z-10 drop-shadow-[0_0px_60px_rgba(255,0,0,0.6)]"
+            src="./assets/images/ProCodrr.webp" alt="" />
+          <span
+            class="flex group-hover:-top-14 ease-jump duration-200 bg-[rgb(255,0,0)] sm:absolute left-1/2 sm:-translate-x-1/2 top-5 px-2 py-1 text-sm sm:text-base mt-2 rounded w-max items-center gap-1 after:hidden sm:after:block after:w-4 after:h-4 after:bg-inherit after:absolute after:left-1/2 after:-translate-x-1/2 after:rotate-45 after:-bottom-2">Live
+            Demo
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <div class="work-content-left w-full ">
+        <h3 class="work-title text-[rgb(255,0,0)] font-bold text-2xl md:text-4xl">
+          College Recommendation System
+        </h3>
+        <span class="work-title text-[rgb(255,0,0)] text-base md:text-lg">(College Selection Platform)</span>
+        <p class="work-description text-justify text-sm md:text-base mt-2">
+          An intelligent college recommendation system that helps students discover top engineering colleges based on
+          key
+          preferences.
+          Combines clean UI with smart logic to display college info, JEE cutoffs, and more — all in interactive popups.
+        </p>
+
+        <ul class="work-tags flex flex-wrap gap-2 mt-2">
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #HTML
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #CSS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #JavaScript
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #Figma
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="work-item-right flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
+      <div class="work-content-right order-2 sm:order-1 w-full">
+        <h3 class="work-title text-[rgb(255,204,0)] font-bold text-2xl md:text-4xl">
+          Employee Management System
+        </h3>
+        <span class="work-title text-[#ffcd04] text-base md:text-lg">(EMS)</span>
+        <p class="work-description text-justify text-sm md:text-base mt-2">
+          A robust Employee Management System that simplifies tracking, organizing, and managing employee data and
+          performance.
+          Includes modules for attendance, payroll, roles, and performance evaluation in a streamlined dashboard.
+        </p>
+
+        <ul class="work-tags flex flex-wrap gap-2 mt-2">
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #JAVA
+          </li>
+        </ul>
+      </div>
+      <div class="work-line h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block"></div>
+      <div
+        class="work-dot w-4 h-4 rounded-full border-[3px] border-[#ffcc00] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block">
+      </div>
+      <a href="https://github.com/moksh-sharma/EMS"
+        class="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
+        <div
+          class="work-image flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200 sm:ml-auto">
+          <img class="max-w-[400px] w-full relative z-10 drop-shadow-[0_0px_60px_rgba(255,204,0,0.6)]"
+            src="./assets/images/eazygrad.webp" alt="" />
+          <span
+            class="flex group-hover:-top-14 ease-jump duration-200 text-black bg-[rgb(255,204,0)] sm:absolute left-1/2 sm:-translate-x-1/2 top-5 px-2 py-1 text-sm sm:text-base mt-2 rounded w-max items-center gap-1 after:hidden sm:after:block after:w-4 after:h-4 after:bg-inherit after:absolute after:left-1/2 after:-translate-x-1/2 after:rotate-45 after:-bottom-2">Github
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+    <div class="work-item-left flex flex-col sm:flex-row gap-4 mt-8 sm:gap-[80px] items-center sm:mt-20 relative">
+      <div class="work-line h-[1px] left-1/4 right-1/2 bg-[rgb(0,191,255)] absolute top-1/2 hidden sm:block"></div>
+      <div
+        class="work-dot w-4 h-4 rounded-full border-[3px] border-[rgb(255,0,0)] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block">
+      </div>
+      <a href="https://github.com/moksh-sharma/AppDevLandingPage"
+        class="flex w-full relative justify-center sm:justify-start">
+        <div class="work-image flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200">
+          <img class="max-w-[400px] w-full mr-auto relative z-10 drop-shadow-[0_0px_60px_rgba(255,0,0,0.6)]"
+            src="./assets/images/appdev.webp" alt="" />
+          <span
+            class="flex group-hover:-top-14 ease-jump duration-200 bg-[rgb(255,0,0)] sm:absolute left-1/2 sm:-translate-x-1/2 top-5 px-2 py-1 text-sm sm:text-base mt-2 rounded w-max items-center gap-1 after:hidden sm:after:block after:w-4 after:h-4 after:bg-inherit after:absolute after:left-1/2 after:-translate-x-1/2 after:rotate-45 after:-bottom-2">Github
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <div class="work-content-left w-full ">
+        <h3 class="work-title text-[rgb(255,0,0)] font-bold text-2xl md:text-4xl">
+          App Development Landing Page
+        </h3>
+        <span class="work-title text-[rgb(255,0,0)] text-base md:text-lg">(Bringing Ideas to Life with Custom App
+          Solutions
+          )</span>
+        <p class="work-description text-justify text-sm md:text-base mt-2">
+          From concept to deployment, I design and develop high-performing mobile and web apps tailored to your business
+          needs.
+          With a user-first approach, responsive design, and clean code, I ensure your app stands out in today’s
+          competitive
+          digital landscape. Explore my work below to see how I turn ideas into powerful digital experiences.
+
+        </p>
+
+        <ul class="work-tags flex flex-wrap gap-2 mt-2">
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #HTML
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #CSS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #JavaScript
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #Figma
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="work-item-right flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
+      <div class="work-content-right order-2 sm:order-1 w-full">
+        <h3 class="work-title text-[rgb(255,204,0)] font-bold text-2xl md:text-4xl">
+          Ecommerce Website
+        </h3>
+        <span class="work-title text-[#ffcd04] text-base md:text-lg">(E-commerce Experiences)</span>
+        <p class="work-description text-justify text-sm md:text-base mt-2">
+          displays to smooth checkout flows and responsive design, my solutions help businesses sell smarter and grow
+          faster.
+          Check out my portfolio to see how I bring online stores to life.
+
+        </p>
+
+        <ul class="work-tags flex flex-wrap gap-2 mt-2">
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #HTML
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #CSS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #JavaScript
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #Figma
+          </li>
+        </ul>
+      </div>
+      <div class="work-line h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block"></div>
+      <div
+        class="work-dot w-4 h-4 rounded-full border-[3px] border-[#ffcc00] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block">
+      </div>
+      <a href="https://github.com/moksh-sharma/EComLandingPage"
+        class="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
+        <div
+          class="work-image flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200 sm:ml-auto">
+          <img class="max-w-[400px] w-full relative z-10 drop-shadow-[0_0px_60px_rgba(255,204,0,0.6)]"
+            src="./assets/images/ecomdev.webp" alt="" />
+          <span
+            class="flex group-hover:-top-14 ease-jump duration-200 text-black bg-[rgb(255,204,0)] sm:absolute left-1/2 sm:-translate-x-1/2 top-5 px-2 py-1 text-sm sm:text-base mt-2 rounded w-max items-center gap-1 after:hidden sm:after:block after:w-4 after:h-4 after:bg-inherit after:absolute after:left-1/2 after:-translate-x-1/2 after:rotate-45 after:-bottom-2">Github
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+    <div class="work-item-left flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
+      <div class="work-line h-[1px] left-1/4 right-1/2 bg-[#1788ae] absolute top-1/2 hidden sm:block"></div>
+      <div
+        class="work-dot w-4 h-4 rounded-full border-[3px] border-[#fc815c] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block">
+      </div>
+      <a href="https://github.com/moksh-sharma/Ice-Cream" class="flex w-full relative justify-center sm:justify-start">
+        <div
+          class="work-image flex flex-col items-center relative group hover:scale-105 ease-in-out sm:mr-auto duration-200">
+          <img class="max-w-[400px] w-full mr-auto relative z-10 drop-shadow-[0_0px_60px_rgba(252,129,92,0.6)]"
+            src="./assets/images/harigurus.webp" alt="" />
+          <span
+            class="flex group-hover:-top-14 ease-jump duration-200 bg-[#fc815c] sm:absolute left-1/2 sm:-translate-x-1/2 top-5 px-2 py-1 text-sm sm:text-base mt-2 rounded w-max items-center gap-1 after:hidden sm:after:block after:w-4 after:h-4 after:bg-inherit after:absolute after:left-1/2 after:-translate-x-1/2 after:rotate-45 after:-bottom-2">Github
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <div class="work-content-left w-full">
+        <h3 class="work-title text-[#fc815c] font-bold text-2xl md:text-4xl">
+          Ice-Cream Shop
+        </h3>
+        <span class="work-title text-[#fc815c] text-base md:text-lg"></span>
+        <p class="work-description text-justify text-sm md:text-base mt-2">
+          Highly interactive Ice-Cream shopping site
+        </p>
+
+        <ul class="work-tags flex flex-wrap gap-2 mt-2">
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #React.JS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #HTML
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #CSS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #JavaScript
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #Figma
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="work-item-right flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
+      <div class="work-content-right order-2 sm:order-1 w-full">
+        <h3 class="work-title text-[#07ffde] font-bold text-2xl md:text-4xl">
+          Sustainable-Living-Guide
+        </h3>
+
+        <p class="work-description text-justify text-sm md:text-base mt-2">
+          A practical guide promoting eco-friendly habits and sustainable lifestyle choices for a greener future.
+          Covers tips on energy conservation, waste reduction, ethical consumption, and sustainable living practices.
+        </p>
+
+        <ul class="work-tags flex flex-wrap gap-2 mt-2">
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #React.JS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #HTML
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #CSS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #JavaScript
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #Figma
+          </li>
+        </ul>
+      </div>
+      <div class="work-line h-[1px] left-1/2 right-1/4 bg-[#1788ae] absolute top-1/2 hidden sm:block"></div>
+      <div
+        class="work-dot w-4 h-4 rounded-full border-[3px] border-[#00ffdd] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block">
+      </div>
+      <a href="https://github.com/moksh-sharma/Sustainable-Living-Guide"
+        class="order-1 sm:order-2 flex w-full relative justify-center sm:justify-start">
+        <div
+          class="work-image flex flex-col items-center relative group sm:hover:scale-105 ease-in-out duration-200 sm:ml-auto">
+          <img class="max-w-[400px] w-full relative z-10 drop-shadow-[0_0px_60px_rgba(0,255,221,0.6)]"
+            src="./assets/images/web-dev-english.webp" alt="" />
+          <span
+            class="flex group-hover:-top-14 ease-jump duration-200 bg-[#47afa1] sm:absolute left-1/2 sm:-translate-x-1/2 top-5 px-2 py-1 text-sm sm:text-base mt-2 rounded w-max items-center gap-1 after:hidden sm:after:block after:w-4 after:h-4 after:bg-inherit after:absolute after:left-1/2 after:-translate-x-1/2 after:rotate-45 after:-bottom-2">Github
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+    <div class="work-item-left flex flex-col sm:flex-row gap-4 mt-12 sm:gap-[80px] items-center sm:mt-20 relative">
+      <div class="work-line h-[1px] left-1/4 right-1/2 bg-[#1788ae] absolute top-1/2 hidden sm:block"></div>
+      <div
+        class="work-dot w-4 h-4 rounded-full border-[3px] border-[rgb(212,0,255)] absolute left-1/2 -translate-x-1/2 bg-[#111] z-10 hover:scale-110 ease-in-out duration-100 hidden sm:block">
+      </div>
+      <a href="https://github.com/moksh-sharma/Netflix" class="flex w-full relative justify-center sm:justify-start">
+        <div
+          class="work-image flex flex-col items-center relative group hover:scale-105 ease-in-out sm:mr-auto duration-200">
+          <img class="max-w-[400px] w-full mr-auto relative z-10 drop-shadow-[0_0px_60px_rgba(212,0,255,0.6)]"
+            src="./assets/images/pioneer-digital.webp" alt="" />
+          <span
+            class="flex group-hover:-top-14 ease-jump duration-200 bg-[rgb(212,0,255)] sm:absolute left-1/2 sm:-translate-x-1/2 top-5 px-2 py-1 text-sm sm:text-base mt-2 rounded w-max items-center gap-1 after:hidden sm:after:block after:w-4 after:h-4 after:bg-inherit after:absolute after:left-1/2 after:-translate-x-1/2 after:rotate-45 after:-bottom-2">Github
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="feather feather-external-link">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <div class="work-content-left w-full">
+        <h3 class="work-title text-[rgb(212,0,255)] font-bold text-2xl md:text-4xl">
+          Netflix Clone
+        </h3>
+        <span class="work-title text-[rgb(212,0,255)] text-base md:text-lg">(Streaming Service)</span>
+        <p class="work-description text-justify text-sm md:text-base mt-2">
+          A fully responsive streaming platform clone inspired by Netflix, offering a sleek UI and dynamic content
+          display.
+          Features include user authentication, movie previews, and categorized content browsing for a seamless
+          experience.
+        </p>
+
+        <ul class="work-tags flex flex-wrap gap-2 mt-2">
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #React.JS
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #HTML
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #JavaScript
+          </li>
+          <li class="border rounded-[50px] border-[#999] px-[10px] py-[5px] text-sm md:text-base">
+            #Figma
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="w-[2px] hidden sm:block bg-[#1788ae] absolute top-0 bottom-0 left-1/2 -translate-x-1/2"
+      style="margin-top: 66px;"></div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class=" max-w-screen-xl mx-auto pb-12 " style="padding-bottom: 120px;">
+    <h2 class=" text-3xl sm:text-[40px]  sm:w-max relative z-10 font-bold px-4 py-2 mx-auto text-center
+      text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md section-title" style="margin-bottom: -30px;">
+      Experience
+    </h2>
+    <div class="custom-carousel my-carousel-experience " style="padding: 80px 0;">
+      <div class="carousel-wrapper " id="carousel-wrapper-experience">
+        <div class="carousel-slide px-4">
+          <div
+            class="flex flex-col md:flex-row w-full md:max-w-[800px] items-center rounded-lg p-9 shadow-[0_0px_50px_rgba(59,130,246,0.6)] cursor-grab">
+            <div class="testimonial-text ml-6 text-left pt-6 md:pt-16 relative">
+              <p class="text-sm md:text-base mb-2">
+                • Developed a universal binary classifier model enabling users to create custom models for diverse
+                business use cases,
+                under the mentorship of a senior data scientist. <br>
+                • Demonstrated punctuality, dedication, and efficiency while actively contributing valuable insights
+                during sessions and
+                completing all assigned tasks to a high standard.
+
+              </p>
+              <h2 class="text-right text-[#459bd5] font-bold text-2xl md:text-4xl">
+                Easy Data Analytics
+              </h2>
+              <h5 class="text-right text-[#459bd5] text-base md:text-lg">
+                1 June 2025 - 31 July 2025
+              </h5>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide px-4">
+          <div
+            class="flex flex-col md:flex-row w-full md:max-w-[800px] items-center rounded-lg p-9 shadow-[0_0px_50px_rgba(59,130,246,0.6)] cursor-grab">
+            <div class="testimonial-text ml-6 text-left pt-6 md:pt-16 relative">
+              <p class="text-sm md:text-base mb-2">
+                • Contributed to the Frontend Development team by implementing UI/UX designs, developing landing pages,
+                enhancing
+                website responsiveness, and optimizing code performance. <br>
+                • Displayed a positive attitude, eagerness to learn, and the ability to collaborate effectively in a
+                team-oriented
+                environment. <br>
+                • Maintained professionalism and dedication throughout the internship, making valuable contributions to
+                project
+                outcomes.
+
+              </p>
+              <h2 class="text-right text-[#459bd5] font-bold text-2xl md:text-4xl">
+                Sooprs Technologies
+              </h2>
+              <h5 class="text-right text-[#459bd5] text-base md:text-lg">
+                1 July 2025 - 31 July 2025
+              </h5>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide px-4">
+          <div
+            class="flex flex-col md:flex-row w-full md:max-w-[800px] items-center rounded-lg p-9 shadow-[0_0px_50px_rgba(59,130,246,0.6)] cursor-grab">
+            <div class="testimonial-text ml-6 text-left pt-6 md:pt-16 relative">
+              <p class="text-sm md:text-base mb-2">
+                • Developed and maintained IoT applications using Python, Java and frameworks like Spring and Django.
+                <br>
+                • Collaborate with cross-functional teams to implement efficient algorithms and data structures. <br>
+                • Conduct code reviews and testing to ensure code quality and application security, significantly
+                improving overall project outcomes.
+
+              </p>
+              <h2 class="text-right text-[#459bd5] font-bold text-2xl md:text-4xl">
+                Binary Global Limited
+              </h2>
+              <h5 class="text-right text-[#459bd5] text-base md:text-lg">
+                20 May 2024 – 19 July 2024
+              </h5>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-button-next" onclick="nextSlide('experience')"></button>
+      <button class="carousel-button-prev" onclick="prevSlide('experience')"></button>
+      <div class="carousel-pagination" id="carousel-pagination-experience"></div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section class=" max-w-screen-xl mx-auto pb-12 " style="padding-bottom: 120px;">
+    <h2 class=" text-3xl sm:text-[40px]  sm:w-max relative z-10 font-bold px-4 py-2 mx-auto text-center
+      text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md section-title  " style="margin-bottom: -30px;">
+      Achievements
+    </h2>
+    <div class="custom-carousel my-carousel-achievements " style="padding: 80px 0;">
+      <div class="carousel-wrapper" id="carousel-wrapper-achievements">
+        <div class="carousel-slide px-4">
+          <div
+            class="flex flex-col md:flex-row w-full md:max-w-[800px] items-center rounded-lg p-9 shadow-[0_0px_50px_rgba(59,130,246,0.6)] cursor-grab">
+            <img
+              class="shrink-0 w-[120px] h-[120px] md:w-[180px] md:h-[180px] rounded-full drop-shadow-[0_0px_80px_rgba(59,130,246,1)]"
+              src="assets/images/deloitte.webp" alt="testimonial 3" />
+            <div class="testimonial-text ml-6 text-left pt-6 md:pt-16 relative">
+              <p class="text-sm md:text-base mb-2">
+                • Completed a Deloitte job simulation involving data analysis and forensic technology. <br>
+                • Created a data dashboard using Tableau. <br>
+                • Used Excel to classify data and draw business conclusions.
+
+              </p>
+              <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_5nNToHjpNFu4gLx4T_1751186944085_completion_certificate.pdf"
+                class="flex-col"><button
+                  class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-2">Certification</button></a>
+              <h2 class="text-right text-[#459bd5] font-bold text-2xl md:text-4xl">
+                Delottie
+              </h2>
+              <h5 class="text-right text-[#459bd5] text-base md:text-lg">
+                Data Analytics - June 2025
+              </h5>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide px-4">
+          <div
+            class="flex flex-col md:flex-row max-w-[800px] items-center rounded-lg p-9 shadow-[0_0px_50px_rgba(59,130,246,0.6)] cursor-grab">
+            <img
+              class="shrink-0 w-[120px] h-[120px] md:w-[180px] md:h-[180px] rounded-full drop-shadow-[0_0px_80px_rgba(59,130,246,1)]"
+              src="assets/images/kira.webp" alt="testimonial 3" />
+            <div class="testimonial-text ml-6 text-left pt-6 md:pt-16 relative">
+              <p class="text-sm md:text-base mb-2 ">
+                <a href="https://coursera.org/verify/professional-cert/NCXN3SKF19LJ" class="flex-col"><button
+                    class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-1">Google Data
+                    Analytics</button></a>
+                <a href="https://coursera.org/verify/OV3IEFHGDWCB" class="flex-col"><button
+                    class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-1">Project
+                    Planning (Google)</button></a>
+                <a href="https://www.coursera.org/account/accomplishments/verify/CTAM5EKCBS76"><button
+                    class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-1">Data
+                    Visualization</button></a>
+                <a href="https://www.coursera.org/account/accomplishments/verify/T69IG1Q4OM1A"><button
+                    class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-1">Data
+                    Mining</button></a>
+                <a href="https://www.coursera.org/account/accomplishments/verify/U12YH3ZEW4E6"><button
+                    class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-1">Operating
+                    Systems</button></a>
+                <a href="https://coursera.org/share/d303a95bc63d096fa8ae4488c4d0794f"><button
+                    class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-1">Python Data
+                    Structures</button></a>
+                <a href="https://learn.saylor.org/admin/tool/certificate/index.php?code=9976638648MS"><button
+                    class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-1">Intro to
+                    Mordern
+                    Database Systems</button></a>
+                <a
+                  href="https://www.linkedin.com/learning/certificates/886dd6143e4081c6226d08c6e7d46c46126bc544dc78db140a2429d6564bea9b"><button
+                    class="text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md px-4 py-1">Generative
+                    AI</button></a>
+              </p>
+              <h2 class="text-right text-[#459bd5] font-bold text-2xl md:text-4xl">
+                Certifications
+              </h2>
+              <h5 class="text-right text-[#459bd5] text-base md:text-lg">
+                (click to verify)
+              </h5>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide px-4">
+          <div
+            class="flex flex-col md:flex-row max-w-[800px] items-center rounded-lg p-9 shadow-[0_0px_50px_rgba(59,130,246,0.6)] cursor-grab">
+            <img
+              class="shrink-0 w-[120px] h-[120px] md:w-[180px] md:h-[180px] rounded-full drop-shadow-[0_0px_80px_rgba(59,130,246,1)]"
+              src="assets/images/Srihari.webp" alt="testimonial 3" />
+            <div class="testimonial-text ml-6 text-left pt-6 md:pt-16 relative">
+              <p class="text-sm md:text-base mb-2">
+                Python, C++, Java, Object oriented Programming, HTML, CSS, JavaScript, React Js, SQL, Flask, FastAPI,
+                User experience
+                design, Data analysis, MS Excel, Agile methodology, Communication and presentation skills
+              </p>
+              <h2 class="text-right text-[#459bd5] font-bold text-2xl md:text-4xl">
+                Tech Stack
+              </h2>
+              <h5 class="text-right text-[#459bd5] text-base md:text-lg">
+                (key skills)
+              </h5>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-button-next" onclick="nextSlide('achievements')"></button>
+      <button class="carousel-button-prev" onclick="prevSlide('achievements')"></button>
+      <div class="carousel-pagination" id="carousel-pagination-achievements"></div>
+    </div>
+  </section>
+
+  <!-- Contact Me Section -->
+  <section class="max-w-screen-xl mx-auto px-4 pb-12 " id="contactms">
+    <h2
+      class="text-3xl sm:text-[40px]  relative z-10 font-bold px-4 py-2 w-max mx-auto text-center text-[#1788ae] sm:border-2 border-[#1788ae] rounded-md section-title">
+      Let's Connect
+    </h2>
+    <div class="flex flex-col md:flex-row items-center mt-10">
+      <div class="w-full">
+        <img src="./assets/images/contact-me.svg" alt="phone" />
+      </div>
+      <form class="w-full" name="contactme" netlify>
+        <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Name</label>
+        <div class="relative mb-4">
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z" />
+            </svg>
+          </div>
+          <input type="text" id="name" name="name"
+            class="bg-gray-50 border-2 outline-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-[#1788ae] focus:border-[#1788ae] block w-full ps-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
+            placeholder="Enter your name" />
+        </div>
+        <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your Email</label>
+        <div class="relative mb-4">
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor" viewBox="0 0 20 16">
+              <path d="m10.036 8.278 9.258-7.79A1.979 1.979 0 0 0 18 0H2A1.987 1.987 0 0 0 .641.541l9.395 7.737Z" />
+              <path
+                d="M11.241 9.817c-.36.275-.801.425-1.255.427-.428 0-.845-.138-1.187-.395L0 2.6V14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V2.5l-8.759 7.317Z" />
+            </svg>
+          </div>
+          <input type="text" id="email" name="email"
+            class="bg-gray-50 border-2 outline-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-[#1788ae] focus:border-[#1788ae] block w-full ps-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
+            placeholder="name@xyz.com" />
+        </div>
+        <label for="message" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Message</label>
+        <div class="relative mb-4">
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none"></div>
+          <textarea id="message" name="message" rows="6"
+            class="bg-gray-50 border-2 outline-none border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-[#1788ae] focus:border-[#1788ae] block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"></textarea>
+        </div>
+        <button type="submit"
+          class="w-full text-white bg-[#1788ae] hover:bg-[#1280a4] focus:ring-4 focus:ring-[#4489a0] font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 focus:outline-none">
+          Send
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="flex flex-col items-center  ">
+    <p class="text-xs text-gray-300">Made with ❤️ MS © 2025</p>
+    <div class="black-logo my-4">
+      <svg width="50" height="50" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M -1.369 436.67 L -1.369 2.068 L 155.497 2.068 L 198.812 267.025 L 241.836 2.068 L 400.164 2.068 L 400.164 436.67 L 305.927 436.67 L 305.927 123.559 L 246.809 436.67 C 251.709 247.89 161.186 172.483 154.328 436.67 L 91.698 123.559 L 91.698 436.67 L -1.369 436.67 Z"
+          style="fill-rule: nonzero; paint-order: fill; stroke-linecap: square; stroke-miterlimit: 1; fill: rgb(255, 255, 255); stroke-width: 20px; stroke: url(&quot;#gradient-0&quot;); fill-opacity: 0;"
+          id="footer-svg" class="animate" /><text
+          style="white-space: pre; fill: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 28px;" x="-341.87"
+          y="220.952"> </text>
+        <defs>
+          <radialGradient gradientUnits="userSpaceOnUse" cx="249.544" cy="250.567" r="250.913" id="gradient-0"
+            gradientTransform="matrix(0.800143, 0, 0, 0.874453, -0.273605, 0.259632)">
+            <stop offset="0" style="stop-color: rgb(0% 56.863% 100%)" />
+            <stop offset="1" style="stop-color: rgb(0% 35.687% 59.403%)" />
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+  </footer>
+
+  <!-- Custom Carousel JavaScript -->
+
+  <script>
+    // Custom Carousel Implementation
+    class CustomCarousel {
+      constructor(carouselId) {
+        this.carousel = document.querySelector(`#carousel-wrapper-${carouselId}`);
+        this.slides = this.carousel.querySelectorAll('.carousel-slide');
+        this.pagination = document.querySelector(`#carousel-pagination-${carouselId}`);
+        this.currentSlide = 0;
+        this.totalSlides = this.slides.length;
+
+        this.init();
+      }
+
+      init() {
+        this.createPagination();
+        this.updateCarousel();
+      }
+
+      createPagination() {
+        for (let i = 0; i < this.totalSlides; i++) {
+          const bullet = document.createElement('div');
+          bullet.className = 'carousel-pagination-bullet';
+          if (i === 0) bullet.classList.add('active');
+          bullet.addEventListener('click', () => this.goToSlide(i));
+          this.pagination.appendChild(bullet);
+        }
+      }
+
+      updateCarousel() {
+        const translateX = -this.currentSlide * 100;
+        this.carousel.style.transform = `translateX(${translateX}%)`;
+
+        // Update pagination
+        const bullets = this.pagination.querySelectorAll('.carousel-pagination-bullet');
+        bullets.forEach((bullet, index) => {
+          bullet.classList.toggle('active', index === this.currentSlide);
+        });
+      }
+
+      next() {
+        this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+        this.updateCarousel();
+      }
+
+      prev() {
+        this.currentSlide = (this.currentSlide - 1 + this.totalSlides) % this.totalSlides;
+        this.updateCarousel();
+      }
+
+      goToSlide(index) {
+        this.currentSlide = index;
+        this.updateCarousel();
+      }
+    }
+
+    // Initialize carousels
+    let experienceCarousel, achievementsCarousel;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      experienceCarousel = new CustomCarousel('experience');
+      achievementsCarousel = new CustomCarousel('achievements');
+    });
+
+    // Global functions for button clicks
+    function nextSlide(carouselType) {
+      if (carouselType === 'experience') {
+        experienceCarousel.next();
+      } else if (carouselType === 'achievements') {
+        achievementsCarousel.next();
+      }
+    }
+
+    function prevSlide(carouselType) {
+      if (carouselType === 'experience') {
+        experienceCarousel.prev();
+      } else if (carouselType === 'achievements') {
+        achievementsCarousel.prev();
+      }
+    }
+
+    // Auto-play functionality (optional)
+    setInterval(() => {
+      if (experienceCarousel) experienceCarousel.next();
+    }, 5000);
+
+    setInterval(() => {
+      if (achievementsCarousel) achievementsCarousel.next();
+    }, 6000);
+  </script>
+  <script>
+    const coords = { x: 0, y: 0 };
+    const circles = document.querySelectorAll(".circle");
+
+    const cursor = document.querySelector(".cursor");
+
+    circles.forEach(function (circle, index) {
+      circle.x = 0;
+      circle.y = 0;
+      circle.style.backgroundColor = "white";
+    });
+
+    window.addEventListener("mousemove", function (e) {
+      coords.x = e.clientX;
+      coords.y = e.clientY;
+    });
+
+    function animateCircles() {
+      let x = coords.x;
+      let y = coords.y;
+
+      cursor.style.top = x;
+      cursor.style.left = y;
+
+      circles.forEach(function (circle, index) {
+        circle.style.left = x - 12 + "px";
+        circle.style.top = y - 12 + "px";
+
+        circle.style.scale = (circles.length - index) / circles.length;
+
+        circle.x = x;
+        circle.y = y;
+
+        const nextCircle = circles[index + 1] || circles[0];
+        x += (nextCircle.x - x) * 0.3;
+        y += (nextCircle.y - y) * 0.3;
+      });
+
+      requestAnimationFrame(animateCircles);
+    }
+
+    animateCircles();
+
+
+
+    const words = ["Data Analysis", "Web Development"];
+    const element = document.getElementById("typewriter-text");
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    const typeSpeed = 100;
+    const deleteSpeed = 75;
+    const pauseAfterWord = 1000;
+
+    function type() {
+      const currentWord = words[wordIndex];
+      const visibleText = isDeleting
+        ? currentWord.substring(0, charIndex--)
+        : currentWord.substring(0, charIndex++);
+
+      element.textContent = visibleText;
+
+      let nextTick = isDeleting ? deleteSpeed : typeSpeed;
+
+      if (!isDeleting && visibleText === currentWord) {
+        nextTick = pauseAfterWord;
+        isDeleting = true;
+      } else if (isDeleting && visibleText === '') {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        nextTick = typeSpeed;
+      }
+
+      setTimeout(type, nextTick);
+    }
+    document.addEventListener("DOMContentLoaded", type);
+    element.textContent = visibleText;
+
+  </script>
+
+  <!-- Loading Screen JavaScript -->
+  <script>
+    window.addEventListener('load', function () {
+      // Progress counter animation - 5 seconds total
+      const progressText = document.getElementById('progressText');
+      const loader = document.getElementById('loader');
+      let progress = 0;
+      const totalDuration = 5000; // 5 seconds in milliseconds
+      const updateInterval = 50; // Update every 50ms for smooth animation
+      const totalSteps = totalDuration / updateInterval; // 100 steps total
+      let currentStep = 0;
+
+      // Prevent scrolling during loading
+      document.body.style.overflow = 'hidden';
+
+      // Gradual progress animation with easing
+      const progressInterval = setInterval(() => {
+        currentStep++;
+
+        // Easing function for gradual increase (starts slow, speeds up, then slows down)
+        const easeInOutQuad = (t) => {
+          return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        };
+
+        const progressRatio = easeInOutQuad(currentStep / totalSteps);
+        progress = Math.min(progressRatio * 100, 100);
+
+        progressText.textContent = Math.floor(progress) + '%';
+
+        if (currentStep >= totalSteps || progress >= 100) {
+          progress = 100;
+          progressText.textContent = '100%';
+          clearInterval(progressInterval);
+
+          // Hide loader after reaching 100%
+          setTimeout(() => {
+            loader.classList.add('hidden');
+
+            // Enable scrolling and interactions after loader is hidden
+            setTimeout(() => {
+              document.body.style.overflow = 'auto';
+
+              // Trigger any entrance animations for main content
+              const heroSection = document.getElementById('ms-text');
+              if (heroSection) {
+                heroSection.style.opacity = '0';
+                heroSection.style.transform = 'translateY(30px)';
+                heroSection.style.transition = 'opacity 1s ease, transform 1s ease';
+
+                setTimeout(() => {
+                  heroSection.style.opacity = '1';
+                  heroSection.style.transform = 'translateY(0)';
+
+                  // Trigger SVG stroke animation after hero section appears
+                  setTimeout(() => {
+                    const svgElement = document.getElementById('svg');
+                    if (svgElement) {
+                      svgElement.classList.add('animate');
+                    }
+                  }, 300); // Start SVG animation 300ms after hero appears
+                }, 100);
+              }
+            }, 800);
+          }, 200); // Brief pause at 100%
+        }
+      }, updateInterval);
+    });
+
+    // Force hide loader after exactly 5.5 seconds (including transition time)
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      const progressText = document.getElementById('progressText');
+      if (loader && !loader.classList.contains('hidden')) {
+        if (progressText) progressText.textContent = '100%';
+        loader.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    }, 5500);
+
+    // Add some interactive particle effects
+    document.addEventListener('DOMContentLoaded', function () {
+      const loader = document.getElementById('loader');
+
+      // Create additional particles dynamically
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 4 + 's';
+        particle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        loader.appendChild(particle);
+      }
+    });
+
+    // Generate random floating dots
+    (function () {
+      const container = document.getElementById('floating-dots');
+      const dotCount = Math.floor(Math.random() * 20) + 30; // Random 30-50 dots
+
+      for (let i = 0; i < dotCount; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        const size = Math.random() * 4 + 2; // 2-6px
+        dot.style.cssText = `
+          left: ${Math.random() * 100}%;
+          width: ${size}px;
+          height: ${size}px;
+          animation-duration: ${Math.random() * 15 + 15}s;
+          animation-delay: -${Math.random() * 30}s;
+        `;
+        container.appendChild(dot);
+      }
+    })();
+  </script>
+
+</body>
+
+</html>

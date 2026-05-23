@@ -1,0 +1,32 @@
+Sample interactions for the Linked List Program:
+
+1. First, let's add some elements:
+   - Choose option 2 (Insert at Tail) and add: 64, 34, 25, 12, 22, 11, 90
+   - Choose option 5 (Display List) to see the current list
+
+2. Try sorting operations:
+   - Choose option 8 (Bubble Sort) to sort the list
+   - Choose option 5 (Display List) to see the sorted result
+
+3. Add more elements and try other sorting algorithms:
+   - Add some more numbers using option 2
+   - Try option 9 (Merge Sort) or option 10 (Quick Sort)
+
+4. Test other operations:
+   - Option 1: Insert at head
+   - Option 3: Insert at position
+   - Option 4: Delete at position
+   - Option 6/7: Reverse the list
+   - Option 11: Get list length
+   - Option 12: Clear the list
+
+5. Exit with option 0
+
+Example session:
+- Insert 5, 3, 8, 1, 9 at tail
+- Display list: 5 3 8 1 9
+- Sort with bubble sort: 1 3 5 8 9
+- Insert 0 at head: 0 1 3 5 8 9
+- Insert 10 at position 7: 0 1 3 5 8 9 10
+- Delete position 1: 1 3 5 8 9 10
+- Reverse list: 10 9 8 5 3 1

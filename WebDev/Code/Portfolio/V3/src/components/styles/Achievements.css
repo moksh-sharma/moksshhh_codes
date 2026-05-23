@@ -1,0 +1,148 @@
+.achievements-section {
+  position: relative;
+  z-index: 1;
+  padding: 80px 0 100px;
+  max-width: var(--cMaxWidth, 1400px);
+  margin: 0 auto;
+}
+
+.achievements-heading {
+  font-size: 70px;
+  font-weight: 500;
+  margin: 0 0 20px;
+}
+
+.achievements-intro {
+  font-size: 18px;
+  font-weight: 300;
+  opacity: 0.85;
+  max-width: 640px;
+  margin: 0 0 40px;
+}
+
+.achievements-carousel {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  border: 1px solid #363636;
+  border-radius: 8px;
+  padding: 32px 24px;
+  min-height: 280px;
+}
+
+.achievements-nav {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid #444;
+  color: inherit;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.achievements-nav:hover {
+  border-color: var(--accentColor, #14b8a6);
+  color: var(--accentColor, #14b8a6);
+}
+
+.achievements-slide {
+  flex: 1;
+  min-width: 0;
+}
+
+.achievements-slide-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.achievements-slide-sub {
+  font-size: 16px;
+  opacity: 0.7;
+  margin: 0 0 20px;
+}
+
+.achievements-bullets {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.achievements-certs {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.achievements-certs a {
+  color: var(--accentColor, #14b8a6);
+  text-decoration: underline;
+  font-size: 17px;
+}
+
+.achievements-cert-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--accentColor, #14b8a6);
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.achievements-cert-btn:hover {
+  background: rgba(20, 184, 166, 0.12);
+}
+
+.achievements-tech {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.achievements-dots {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.achievements-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #444;
+  cursor: pointer;
+  padding: 0;
+}
+
+.achievements-dot.active {
+  background: var(--accentColor, #14b8a6);
+}
+
+@media only screen and (max-width: 768px) {
+  .achievements-heading {
+    font-size: 42px;
+  }
+
+  .achievements-carousel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .achievements-nav {
+    align-self: center;
+  }
+}

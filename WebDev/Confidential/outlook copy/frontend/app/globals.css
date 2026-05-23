@@ -1,0 +1,1319 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #0f172a;
+  --background: #f8fafc;
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #94a3b8;
+  --sidebar-active: #f1f5f9;
+
+  /* Outlook design tokens */
+  --outlook-blue: #0078D4;
+  --outlook-blue-hover: #106EBE;
+  --outlook-blue-light: #DEECF9;
+  --outlook-bg: #F3F2F1;
+  --outlook-surface: #FFFFFF;
+  --outlook-border: #EDEBE9;
+  --outlook-border-strong: #D2D0CE;
+  --outlook-text: #323130;
+  --outlook-text-secondary: #605E5C;
+  --outlook-text-tertiary: #A19F9D;
+  --outlook-danger: #D13438;
+  --outlook-success: #107C10;
+  --outlook-folder-hover: #F3F2F1;
+  --outlook-selected: #E1DFDD;
+  --outlook-message-hover: #F3F2F1;
+  --outlook-message-active: #DEECF9;
+  --outlook-unread-bar: #0078D4;
+  --outlook-header-bg: #0078D4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground: #f1f5f9;
+    --background: #0f172a;
+    --sidebar-bg: #020617;
+    --sidebar-text: #94a3b8;
+    --sidebar-active: #1e293b;
+
+    --outlook-blue: #2B88D8;
+    --outlook-blue-hover: #71AFE5;
+    --outlook-blue-light: #1B3A4B;
+    --outlook-bg: #1B1A19;
+    --outlook-surface: #292827;
+    --outlook-border: #3B3A39;
+    --outlook-border-strong: #484644;
+    --outlook-text: #FAF9F8;
+    --outlook-text-secondary: #D2D0CE;
+    --outlook-text-tertiary: #979593;
+    --outlook-folder-hover: #323130;
+    --outlook-selected: #3B3A39;
+    --outlook-message-hover: #323130;
+    --outlook-message-active: #1B3A4B;
+    --outlook-header-bg: #1B1A19;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 3px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OUTLOOK MAIL UI STYLES
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Loading & Spinner ── */
+.outlook-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+  color: var(--outlook-text-tertiary);
+  font-size: 14px;
+  background: var(--outlook-bg);
+}
+
+.outlook-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--outlook-border);
+  border-top-color: var(--outlook-blue);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.outlook-spinner.small {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Error bar ── */
+.outlook-error-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #FDE7E9;
+  border-bottom: 1px solid #F1707B;
+  font-size: 13px;
+  color: #A80000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+@media (prefers-color-scheme: dark) {
+  .outlook-error-bar {
+    background: #442726;
+    border-color: #6E0811;
+    color: #F1707B;
+  }
+}
+
+.outlook-error-bar button {
+  margin-left: auto;
+  font-size: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.outlook-error-bar button:hover {
+  opacity: 1;
+}
+
+/* ══ 3-Pane Container ══ */
+.outlook-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--outlook-bg);
+  color: var(--outlook-text);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FOLDER PANE
+   ══════════════════════════════════════════════════════════════ */
+.folder-pane {
+  width: 240px;
+  background: var(--outlook-surface);
+  border-right: 1px solid var(--outlook-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+
+.folder-pane.collapsed {
+  width: 48px;
+}
+
+.folder-pane-header {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px;
+  gap: 8px;
+  border-bottom: 1px solid var(--outlook-border);
+  flex-shrink: 0;
+}
+
+.folder-toggle-btn,
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-radius: 4px;
+  color: var(--outlook-text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 8px;
+  transition: background 0.15s;
+}
+
+.folder-toggle-btn:hover,
+.back-btn:hover {
+  background: var(--outlook-folder-hover);
+}
+
+.back-btn {
+  font-size: 12px;
+  color: var(--outlook-blue);
+}
+
+.folder-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.folder-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.folder-list::-webkit-scrollbar-thumb {
+  background: var(--outlook-border-strong);
+  border-radius: 3px;
+}
+
+.folder-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--outlook-text-tertiary);
+  padding: 12px 8px 4px;
+  user-select: none;
+}
+
+.folder-section-label.clickable {
+  cursor: pointer;
+}
+
+.folder-section-label.clickable:hover {
+  color: var(--outlook-text-secondary);
+}
+
+.folder-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.12s;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--outlook-text);
+  position: relative;
+}
+
+.folder-item:hover {
+  background: var(--outlook-folder-hover);
+}
+
+.folder-item.active {
+  background: var(--outlook-message-active);
+  font-weight: 600;
+}
+
+.folder-item.child-folder {
+  padding-left: 32px;
+}
+
+.folder-expand-btn {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--outlook-text-tertiary);
+  font-size: 10px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.folder-expand-btn:hover {
+  background: var(--outlook-border);
+}
+
+.folder-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+
+.folder-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--outlook-blue);
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--outlook-blue-light);
+  flex-shrink: 0;
+}
+
+/* Category items */
+.category-item {
+  padding-left: 12px;
+}
+
+.category-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.category-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.category-pill.large {
+  font-size: 11px;
+  padding: 2px 10px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MESSAGE LIST PANE
+   ══════════════════════════════════════════════════════════════ */
+.message-list-pane {
+  width: 380px;
+  min-width: 300px;
+  background: var(--outlook-surface);
+  border-right: 1px solid var(--outlook-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.message-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--outlook-border);
+  flex-shrink: 0;
+}
+
+.message-list-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--outlook-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.message-list-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mobile-pane-btn {
+  display: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--outlook-border);
+  border-radius: 4px;
+  background: var(--outlook-surface);
+  color: var(--outlook-text-secondary);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mobile-pane-overlay {
+  display: none;
+}
+
+.mobile-reading-header {
+  display: none;
+}
+
+.mobile-back-list {
+  border: 1px solid var(--outlook-border);
+  background: var(--outlook-surface);
+  color: var(--outlook-blue);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.message-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--outlook-text-secondary);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  background: var(--outlook-folder-hover);
+  border-color: var(--outlook-border);
+}
+
+.filter-btn.active {
+  background: var(--outlook-blue-light);
+  color: var(--outlook-blue);
+  border-color: var(--outlook-blue);
+}
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  gap: 6px;
+  border-bottom: 1px solid var(--outlook-border);
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--outlook-border);
+  border-radius: 4px;
+  background: var(--outlook-bg);
+  color: var(--outlook-text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.search-input:focus {
+  border-color: var(--outlook-blue);
+}
+
+.search-clear,
+.search-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--outlook-text-secondary);
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.search-clear:hover,
+.search-btn:hover {
+  background: var(--outlook-folder-hover);
+}
+
+/* Date filter bar */
+.date-filter-bar {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  gap: 8px;
+  border-bottom: 1px solid var(--outlook-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  background: var(--outlook-bg);
+}
+
+.date-select {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--outlook-border);
+  border-radius: 4px;
+  background: var(--outlook-surface);
+  color: var(--outlook-text);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.date-select:focus {
+  border-color: var(--outlook-blue);
+}
+
+.custom-date-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.date-input {
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--outlook-border);
+  border-radius: 4px;
+  background: var(--outlook-surface);
+  color: var(--outlook-text);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+
+.date-input:focus {
+  border-color: var(--outlook-blue);
+}
+
+.date-range-sep {
+  font-size: 12px;
+  color: var(--outlook-text-tertiary);
+}
+
+.date-clear-btn {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: none;
+  border: 1px solid var(--outlook-border);
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--outlook-text-secondary);
+  transition: all 0.15s;
+}
+
+.date-clear-btn:hover {
+  background: var(--outlook-folder-hover);
+  color: var(--outlook-danger);
+}
+
+/* Message count bar */
+.message-count-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--outlook-text-tertiary);
+  border-bottom: 1px solid var(--outlook-border);
+  flex-shrink: 0;
+}
+
+.more-available {
+  color: var(--outlook-blue);
+  font-weight: 500;
+}
+
+/* Messages scroll area */
+.message-list-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.message-list-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.message-list-content::-webkit-scrollbar-thumb {
+  background: var(--outlook-border-strong);
+  border-radius: 3px;
+}
+
+.messages-loading,
+.no-messages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  gap: 12px;
+  color: var(--outlook-text-tertiary);
+  font-size: 13px;
+}
+
+/* ── Message item ── */
+.message-item {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 10px 12px 10px 10px;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-bottom: 1px solid var(--outlook-border);
+  position: relative;
+}
+
+.message-item:hover {
+  background: var(--outlook-message-hover);
+}
+
+.message-item.selected {
+  background: var(--outlook-message-active);
+}
+
+.message-item.unread {
+  background: rgba(0, 120, 212, 0.03);
+}
+
+.message-item.important {
+  border-left: 2px solid var(--outlook-danger);
+}
+
+.unread-bar {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--outlook-unread-bar);
+  border-radius: 0 2px 2px 0;
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.message-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 1px;
+}
+
+.message-sender {
+  font-size: 13px;
+  color: var(--outlook-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.message-sender.bold {
+  font-weight: 600;
+}
+
+.message-date {
+  font-size: 11px;
+  color: var(--outlook-text-tertiary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.message-subject-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.message-subject {
+  font-size: 12px;
+  color: var(--outlook-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.message-subject.bold {
+  font-weight: 600;
+  color: var(--outlook-text);
+}
+
+.message-indicators {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.importance-icon {
+  color: var(--outlook-danger);
+}
+
+.attachment-icon {
+  color: var(--outlook-text-tertiary);
+}
+
+.flag-icon {
+  color: #E74856;
+}
+
+.draft-icon {
+  color: var(--outlook-text-tertiary);
+}
+
+.message-preview {
+  font-size: 12px;
+  color: var(--outlook-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.message-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+/* Loading more / Load more button */
+.loading-more {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.load-more-btn {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--outlook-border);
+  cursor: pointer;
+  color: var(--outlook-blue);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.load-more-btn:hover {
+  background: var(--outlook-folder-hover);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   READING PANE
+   ══════════════════════════════════════════════════════════════ */
+.reading-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--outlook-surface);
+  min-width: 0;
+}
+
+.reading-pane::-webkit-scrollbar {
+  width: 6px;
+}
+
+.reading-pane::-webkit-scrollbar-thumb {
+  background: var(--outlook-border-strong);
+  border-radius: 3px;
+}
+
+.reading-pane-empty,
+.reading-pane-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 12px;
+  color: var(--outlook-text-tertiary);
+  font-size: 14px;
+}
+
+.empty-icon {
+  font-size: 48px;
+  opacity: 0.3;
+}
+
+.empty-hint {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.reading-pane-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subject bar */
+.reading-subject-bar {
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid var(--outlook-border);
+}
+
+.importance-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--outlook-danger);
+  margin-bottom: 4px;
+}
+
+.reading-subject {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--outlook-text);
+  line-height: 1.3;
+  margin: 0;
+  word-break: break-word;
+}
+
+.reading-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Sender */
+.reading-sender {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--outlook-border);
+}
+
+.sender-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sender-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sender-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--outlook-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unread-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--outlook-blue);
+  color: #fff;
+}
+
+.sender-email {
+  font-size: 12px;
+  color: var(--outlook-text-secondary);
+  margin-top: 1px;
+}
+
+.reading-date {
+  font-size: 12px;
+  color: var(--outlook-text-tertiary);
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* Recipients */
+.reading-recipients {
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--outlook-border);
+}
+
+.recipient-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.recipient-label {
+  font-weight: 600;
+  color: var(--outlook-text-secondary);
+  flex-shrink: 0;
+}
+
+.recipient-list {
+  color: var(--outlook-text);
+  word-break: break-word;
+}
+
+.recipient-chip {
+  color: var(--outlook-text-secondary);
+}
+
+/* Status bar */
+.reading-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--outlook-border);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-badge.flagged {
+  background: #FFF3E0;
+  color: #E65100;
+}
+
+.status-badge.draft {
+  background: var(--outlook-blue-light);
+  color: var(--outlook-blue);
+}
+
+@media (prefers-color-scheme: dark) {
+  .status-badge.flagged {
+    background: #3E2723;
+    color: #FFB74D;
+  }
+
+  .status-badge.draft {
+    background: #1B3A4B;
+    color: #71AFE5;
+  }
+}
+
+/* Attachments */
+.reading-attachments {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--outlook-border);
+  background: var(--outlook-bg);
+}
+
+.attachments-header {
+  margin-bottom: 8px;
+}
+
+.attachments-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--outlook-text);
+}
+
+.attachments-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.attachment-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--outlook-border);
+  border-radius: 6px;
+  background: var(--outlook-surface);
+  cursor: pointer;
+  transition: all 0.15s;
+  max-width: 260px;
+  min-width: 180px;
+}
+
+.attachment-card:hover:not(:disabled) {
+  border-color: var(--outlook-blue);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.attachment-card:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.attachment-file-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.attachment-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.attachment-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--outlook-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment-size {
+  font-size: 10px;
+  color: var(--outlook-text-tertiary);
+}
+
+.attachment-download-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.attachment-card:hover .attachment-download-icon {
+  opacity: 1;
+}
+
+/* Email body */
+.reading-body {
+  flex: 1;
+  padding: 20px 24px 40px;
+}
+
+.email-html-content {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--outlook-text);
+  word-break: break-word;
+  overflow-wrap: break-word;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Force readable defaults for third-party email HTML (many messages ship unreadable inline colors). */
+.email-html-content,
+.email-html-content * {
+  color: var(--outlook-text) !important;
+  background-color: transparent !important;
+}
+
+.email-html-content h1,
+.email-html-content h2,
+.email-html-content h3,
+.email-html-content h4,
+.email-html-content h5,
+.email-html-content h6 {
+  margin: 1em 0 0.45em;
+  line-height: 1.35;
+}
+
+.email-html-content p,
+.email-html-content ul,
+.email-html-content ol {
+  margin: 0.65em 0;
+}
+
+.email-html-content ul,
+.email-html-content ol {
+  padding-left: 1.3rem;
+}
+
+.email-html-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.email-html-content a {
+  color: var(--outlook-blue) !important;
+  text-decoration: underline;
+}
+
+.email-html-content strong,
+.email-html-content b {
+  font-weight: 600;
+}
+
+.email-html-content em,
+.email-html-content i {
+  font-style: italic;
+}
+
+.email-html-content table {
+  border-collapse: collapse;
+  max-width: 100%;
+  width: 100%;
+  display: block;
+  overflow-x: auto;
+}
+
+.email-html-content th,
+.email-html-content td {
+  border: 1px solid var(--outlook-border);
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+.email-html-content blockquote {
+  border-left: 3px solid var(--outlook-border-strong);
+  padding-left: 12px;
+  margin-left: 0;
+  color: var(--outlook-text-secondary);
+}
+
+.email-html-content blockquote,
+.email-html-content blockquote * {
+  color: var(--outlook-text-secondary) !important;
+}
+
+.email-text-content {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--outlook-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  margin: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+
+  .reading-pane,
+  .reading-body,
+  .email-html-content {
+    background: var(--outlook-surface);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .folder-pane {
+    width: 48px;
+  }
+
+  .folder-pane .folder-name,
+  .folder-pane .folder-badge,
+  .folder-pane .folder-section-label,
+  .folder-pane .back-btn,
+  .folder-pane .category-dot,
+  .folder-pane .folder-expand-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .outlook-container {
+    position: relative;
+  }
+
+  .mobile-pane-btn {
+    display: inline-flex;
+  }
+
+  .folder-pane {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+    width: min(88vw, 320px);
+    transform: translateX(-100%);
+    display: flex;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+
+  .folder-pane .folder-name,
+  .folder-pane .folder-badge,
+  .folder-pane .folder-section-label,
+  .folder-pane .back-btn,
+  .folder-pane .category-dot,
+  .folder-pane .folder-expand-btn {
+    display: initial;
+  }
+
+  .folder-pane .folder-item {
+    gap: 10px;
+  }
+
+  .outlook-container.mobile-folders-open .folder-pane {
+    transform: translateX(0);
+  }
+
+  .mobile-pane-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 35;
+  }
+
+  .message-list-pane,
+  .reading-pane {
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+  }
+
+  .reading-pane {
+    display: none;
+  }
+
+  .outlook-container.mobile-reading-open .message-list-pane {
+    display: none;
+  }
+
+  .outlook-container.mobile-reading-open .reading-pane {
+    display: flex;
+  }
+
+  .mobile-reading-header {
+    display: flex;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--outlook-border);
+    background: var(--outlook-bg);
+  }
+
+  .reading-subject-bar,
+  .reading-sender,
+  .reading-recipients,
+  .reading-status-bar,
+  .reading-attachments,
+  .reading-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .attachments-grid {
+    flex-direction: column;
+  }
+
+  .attachment-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   APP LAYOUT (sidebar, header, dashboard, users)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Sidebar styles for app shell */
+.app-sidebar {
+  width: 240px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+}
+
+.app-header {
+  background: var(--outlook-header-bg);
+  color: #fff;
+}

@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# Build artifacts
+build/
+bin/
+Debug/
+Release/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+*.out
+*.app
+*.dSYM/
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+*.egg
+
+# IDE / editor
+.vscode/
+.idea/
+*.code-workspace
+*.iml
+
+# OS
+.DS_Store
+
+# Logs & temp
+*.log
+*.tmp
+*.bak
+*~
+*.swp
+*.swo
+tempCodeRunnerFile.py
+
+# Environment
+.env
+.env.local
+*.env.local
+
+# Java
+target/
+
+# C/C++
+*.a
+*.lib
+*.so
+*.dylib
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Coverage
+coverage/
+*.gcno
+*.gcda
+*.lcov
+
+# Tags
+tags
+tags.*
+
+# Misc
+Thumbs.db

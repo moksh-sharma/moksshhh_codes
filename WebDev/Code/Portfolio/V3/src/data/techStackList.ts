@@ -1,0 +1,18 @@
+export const TECH_STACK = [
+  "Python",
+  "C++",
+  "Java",
+  "Object oriented Programming",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "React Js",
+  "SQL",
+  "Flask",
+  "FastAPI",
+  "User experience design",
+  "Data analysis",
+  "MS Excel",
+  "Agile methodology",
+  "Communication and presentation skills",
+] as const;

@@ -1,0 +1,215 @@
+name,type,jee_percentile,board_percentage,tuition,location,city,majors,acceptance_rate,ranking,placements_avg,placements_highest
+IIT Bombay,IIT,99.5,95,250000,West,Mumbai,"Computer Science,Electrical,Mechanical,Civil,Chemical,Aerospace,Metallurgy",0.01,1,2000000,20000000
+IIT Delhi,IIT,99.3,94,250000,North,Delhi,"Computer Science,Electrical,Mechanical,Civil,Electronics,Chemical,Production",0.01,2,1900000,18000000
+IIT Madras,IIT,99.4,94,250000,South,Chennai,"Computer Science,Mechanical,Electrical,Chemical,Civil,Aerospace,Metallurgy",0.01,3,1850000,17000000
+IIT Kanpur,IIT,99.2,94,250000,Central,Kanpur,"Computer Science,Electrical,Mechanical,Aerospace,Chemical,Civil,Materials",0.01,4,1800000,16000000
+IIT Kharagpur,IIT,99.1,94,250000,East,Kharagpur,"Computer Science,Electrical,Mechanical,Civil,Electronics,Mining,Ocean,Architecture",0.01,5,1750000,15000000
+IIT Roorkee,IIT,98.9,94,250000,North,Roorkee,"Computer Science,Electrical,Civil,Mechanical,Chemical,Metallurgy,Architecture",0.01,6,1700000,14000000
+IIT Guwahati,IIT,98.7,94,250000,East,Guwahati,"Computer Science,Electronics,Mechanical,Civil,Chemical,Design",0.01,7,1650000,13000000
+IIT Hyderabad,IIT,98.5,93,250000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biomedical",0.01,8,1600000,12000000
+IIT BHU Varanasi,IIT,98.3,94,250000,Central,Varanasi,"Computer Science,Electronics,Mechanical,Civil,Electrical,Mining,Ceramic,Metallurgy",0.01,9,1550000,11000000
+IIT Indore,IIT,98.0,93,250000,Central,Indore,"Computer Science,Electronics,Mechanical,Electrical,Civil",0.01,10,1500000,10000000
+IIT Ropar,IIT,97.8,93,250000,North,Ropar,"Computer Science,Electronics,Mechanical,Electrical,Chemical,Civil",0.01,11,1450000,9500000
+IIT Gandhinagar,IIT,97.5,93,250000,West,Gandhinagar,"Computer Science,Electronics,Mechanical,Chemical,Civil,Materials",0.01,12,1400000,9000000
+IIT Patna,IIT,97.2,92,250000,East,Patna,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.01,13,1350000,8500000
+IIT Bhubaneswar,IIT,97.0,92,250000,East,Bhubaneswar,"Computer Science,Electronics,Mechanical,Civil,Electrical,Metallurgy",0.01,14,1300000,8000000
+IIT Mandi,IIT,96.8,91,250000,North,Mandi,"Computer Science,Electronics,Mechanical,Electrical,Civil,Bioengineering",0.01,15,1250000,7500000
+IIT Jodhpur,IIT,96.5,91,250000,North,Jodhpur,"Computer Science,Electronics,Mechanical,Electrical,Civil,Bioscience",0.01,16,1200000,7000000
+IIT Tirupati,IIT,96.0,90,250000,South,Tirupati,"Computer Science,Electronics,Mechanical,Electrical,Civil,Chemical",0.01,17,1150000,6500000
+IIT Palakkad,IIT,95.8,90,250000,South,Palakkad,"Computer Science,Electronics,Mechanical,Electrical,Civil",0.01,18,1100000,6000000
+IIT Dharwad,IIT,95.5,89,250000,South,Dharwad,"Computer Science,Electronics,Mechanical,Electrical,Civil",0.01,19,1050000,5500000
+IIT Bhilai,IIT,95.2,89,250000,Central,Bhilai,"Computer Science,Electronics,Mechanical,Electrical",0.01,20,1000000,5000000
+IIT Goa,IIT,95.0,89,250000,West,Goa,"Computer Science,Electronics,Mechanical,Electrical,Mathematics",0.01,21,950000,4800000
+IIT Jammu,IIT,94.8,88,250000,North,Jammu,"Computer Science,Electronics,Mechanical,Electrical,Civil,Chemical",0.01,22,920000,4500000
+IIT Dhanbad (ISM),IIT,96.2,90,250000,East,Dhanbad,"Computer Science,Electronics,Mechanical,Civil,Mining,Petroleum,Environmental",0.01,16,1180000,6800000
+NIT Trichy,NIT,97.5,92,250000,South,Tiruchirappalli,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Production,Metallurgy",0.02,23,1200000,7500000
+NIT Surathkal,NIT,97.0,91,250000,South,Mangalore,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Metallurgy",0.02,24,1150000,7000000
+NIT Warangal,NIT,96.5,91,250000,South,Warangal,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Metallurgy",0.02,25,1100000,6500000
+NIT Calicut,NIT,96.0,90,250000,South,Calicut,"Computer Science,Electronics,Mechanical,Civil,Chemical,Production,Architecture",0.02,26,1050000,6000000
+NIT Rourkela,NIT,95.5,90,250000,East,Rourkela,"Computer Science,Electronics,Mechanical,Civil,IT,Mining,Metallurgy,Ceramic",0.02,27,1000000,5500000
+NIT Kurukshetra,NIT,95.0,89,250000,North,Kurukshetra,"Computer Science,Electronics,Mechanical,Civil,IT,Production",0.02,28,950000,5000000
+NIT Allahabad,NIT,94.5,89,250000,Central,Prayagraj,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biotechnology",0.02,29,920000,4800000
+NIT Durgapur,NIT,94.0,88,250000,East,Durgapur,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Metallurgy,Biotechnology",0.02,30,900000,4500000
+NIT Jamshedpur,NIT,93.5,88,250000,East,Jamshedpur,"Computer Science,Electronics,Mechanical,Civil,Metallurgy,Production",0.02,31,880000,4200000
+NIT Nagpur,NIT,93.0,88,250000,Central,Nagpur,"Computer Science,Electronics,Mechanical,Civil,Electrical,Mining,Metallurgy",0.02,32,850000,4000000
+NIT Silchar,NIT,92.0,87,250000,East,Silchar,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,33,800000,3500000
+NIT Hamirpur,NIT,91.5,87,250000,North,Hamirpur,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,34,780000,3200000
+NIT Patna,NIT,92.5,88,250000,East,Patna,"Computer Science,Electronics,Mechanical,Civil,IT,Architecture",0.02,35,820000,3800000
+NIT Raipur,NIT,91.0,87,250000,Central,Raipur,"Computer Science,Electronics,Mechanical,Civil,IT,Electrical,Biotechnology",0.02,36,750000,3000000
+NIT Jalandhar,NIT,91.0,87,250000,North,Jalandhar,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biotechnology",0.02,37,760000,3100000
+NIT Srinagar,NIT,88.0,85,250000,North,Srinagar,"Computer Science,Electronics,Mechanical,Civil,Electrical,Chemical",0.02,38,650000,2500000
+NIT Agartala,NIT,87.0,84,250000,East,Agartala,"Computer Science,Electronics,Mechanical,Civil,Electrical,Chemical,Production",0.02,39,620000,2400000
+NIT Surat,NIT,90.5,86,250000,West,Surat,"Computer Science,Electronics,Mechanical,Civil,Electrical,Chemical",0.02,40,720000,3200000
+NIT Bhopal,NIT,90.0,86,250000,Central,Bhopal,"Computer Science,Electronics,Mechanical,Civil,Electrical,Chemical,Architecture",0.02,41,700000,3000000
+NIT Karnataka,NIT,89.5,86,250000,South,Surathkal,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Metallurgy",0.02,42,680000,2900000
+IIIT Hyderabad,IIIT,97.0,92,350000,South,Hyderabad,"Computer Science,Electronics,IT,Data Science,AI",0.02,24,1400000,12000000
+IIIT Allahabad,IIIT,96.0,91,250000,Central,Prayagraj,"Computer Science,Electronics,IT,Bioinformatics",0.02,28,1100000,8000000
+IIIT Delhi,IIIT,96.5,92,350000,North,Delhi,"Computer Science,Electronics,IT,AI,Data Science",0.02,26,1250000,9500000
+IIIT Bangalore,IIIT,95.5,91,400000,South,Bangalore,"Computer Science,Electronics,IT,Data Science",0.03,30,1150000,8500000
+IIIT Gwalior,IIIT,94.0,90,250000,Central,Gwalior,"Computer Science,Electronics,IT",0.02,36,900000,5000000
+IIIT Jabalpur,IIIT,93.5,89,250000,Central,Jabalpur,"Computer Science,Electronics,IT",0.02,38,850000,4500000
+IIIT Lucknow,IIIT,93.0,89,250000,North,Lucknow,"Computer Science,IT",0.02,40,800000,4000000
+IIIT Pune,IIIT,92.5,88,250000,West,Pune,"Computer Science,Electronics,IT",0.02,42,780000,3800000
+IIIT Kota,IIIT,91.0,87,250000,North,Kota,"Computer Science,Electronics,IT",0.02,46,720000,3500000
+IIIT Vadodara,IIIT,90.0,86,250000,West,Vadodara,"Computer Science,IT",0.02,50,680000,3200000
+IIIT Surat,IIIT,89.0,85,250000,West,Surat,"Computer Science,IT",0.02,54,640000,3000000
+IIIT Nagpur,IIIT,89.5,86,250000,Central,Nagpur,"Computer Science,Electronics,IT",0.02,52,660000,3100000
+IIIT Ranchi,IIIT,88.0,84,250000,East,Ranchi,"Computer Science,Electronics,IT",0.02,58,600000,2800000
+IIIT Dharwad,IIIT,88.5,85,250000,South,Dharwad,"Computer Science,Electronics,IT,Data Science",0.02,56,620000,2900000
+IIIT Kalyani,IIIT,87.5,84,250000,East,Kalyani,"Computer Science,IT",0.02,60,580000,2700000
+IIIT Una,IIIT,87.0,83,250000,North,Una,"Computer Science,IT",0.02,62,560000,2600000
+IIIT Sonepat,IIIT,86.5,83,250000,North,Sonepat,"Computer Science,IT",0.02,64,540000,2500000
+IIIT Bhopal,IIIT,86.0,82,250000,Central,Bhopal,"Computer Science,IT",0.02,66,520000,2400000
+IIIT Kurnool,IIIT,85.5,82,250000,South,Kurnool,"Computer Science,IT",0.02,68,500000,2300000
+IIIT Sri City,IIIT,90.5,87,300000,South,Sri City,"Computer Science,Electronics,IT",0.02,48,700000,3400000
+DTU Delhi,State,96.0,91,180000,North,Delhi,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Production,Software",0.03,27,1100000,8000000
+NSUT Delhi,State,95.5,90,180000,North,Delhi,"Computer Science,Electronics,Mechanical,IT,Biotech,Instrumentation",0.03,29,1050000,7500000
+IGDTUW Delhi,State,94.0,89,180000,North,Delhi,"Computer Science,Electronics,Mechanical,IT,Architecture",0.03,38,900000,5000000
+IIITM Gwalior,State,92.0,88,200000,Central,Gwalior,"Computer Science,IT,Electronics",0.03,44,800000,4500000
+Jadavpur University,State,95.0,90,50000,East,Kolkata,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Production,Metallurgy",0.02,31,950000,5500000
+Anna University,State,92.0,87,80000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Production",0.03,43,700000,3000000
+College of Engineering Guindy,State,93.5,89,100000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical",0.02,37,850000,4000000
+COEP Pune,State,94.5,89,150000,West,Pune,"Computer Science,Electronics,Mechanical,Civil,IT,Production,Metallurgy",0.02,34,920000,4800000
+VJTI Mumbai,State,94.0,89,150000,West,Mumbai,"Computer Science,Electronics,Mechanical,Civil,IT,Production,Textile",0.02,35,900000,4500000
+SPIT Mumbai,State,91.5,87,180000,West,Mumbai,"Computer Science,Electronics,IT",0.03,47,750000,3500000
+DJ Sanghvi Mumbai,State,90.5,86,350000,West,Mumbai,"Computer Science,Electronics,IT,Mechanical",0.05,52,720000,3200000
+KJSCE Mumbai,State,89.5,85,350000,West,Mumbai,"Computer Science,Electronics,IT,Mechanical,Civil",0.05,56,680000,3000000
+Thadomal Shahani Mumbai,State,88.5,84,320000,West,Mumbai,"Computer Science,IT,Electronics",0.06,60,640000,2800000
+PEC Chandigarh,State,93.0,88,180000,North,Chandigarh,"Computer Science,Electronics,Mechanical,Civil,Production,Metallurgy,Aerospace",0.03,41,850000,4000000
+UIET Chandigarh,State,90.0,86,120000,North,Chandigarh,"Computer Science,Electronics,IT,Mechanical,Electrical,Biotech",0.04,53,680000,3000000
+PSG Tech,State,93.5,88,200000,South,Coimbatore,"Computer Science,Electronics,Mechanical,Civil,IT,Production,Metallurgy",0.03,39,880000,4200000
+SSN College of Engineering,State,92.5,88,250000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biomedical",0.03,45,820000,4000000
+RVCE Bangalore,State,91.0,87,280000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biotech",0.04,49,760000,3600000
+BMS College of Engineering,State,90.0,86,250000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical",0.04,55,720000,3400000
+MSRIT Bangalore,State,89.5,86,280000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biotech",0.04,57,700000,3200000
+NIE Mysore,State,88.0,84,150000,South,Mysore,"Computer Science,Electronics,Mechanical,Civil,IT",0.04,63,640000,2800000
+IIIT Kancheepuram,State,88.5,85,200000,South,Kancheepuram,"Computer Science,Electronics,IT",0.03,61,660000,2900000
+Government Engineering College Thrissur,State,89.0,85,80000,South,Thrissur,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.03,59,680000,3000000
+College of Engineering Trivandrum,State,90.5,86,80000,South,Trivandrum,"Computer Science,Electronics,Mechanical,Civil,Electrical,Architecture",0.03,51,740000,3400000
+NIT Karnataka Surathkal,State,91.5,87,250000,South,Mangalore,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Metallurgy",0.02,48,780000,3600000
+BITS Pilani,Private,97.0,93,500000,North,Pilani,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Electrical",0.05,25,1300000,10000000
+BITS Goa,Private,95.5,91,500000,West,Goa,"Computer Science,Electronics,Mechanical,Chemical,Electrical",0.05,32,1100000,7500000
+BITS Hyderabad,Private,95.0,90,500000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Chemical,Civil,Electrical",0.05,33,1050000,7000000
+VIT Vellore,Private,92.0,88,350000,South,Vellore,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biotech,AI",0.15,44,800000,4400000
+VIT Chennai,Private,90.0,86,350000,South,Chennai,"Computer Science,Electronics,Mechanical,IT,Civil,AI",0.20,54,700000,3500000
+VIT Bhopal,Private,85.0,82,320000,Central,Bhopal,"Computer Science,Electronics,Mechanical,IT,Civil",0.25,72,550000,2500000
+VIT AP,Private,86.0,83,330000,South,Amaravati,"Computer Science,Electronics,Mechanical,IT,Civil",0.22,68,580000,2700000
+Manipal Institute of Technology,Private,91.0,87,450000,South,Manipal,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biotech,AI,Robotics",0.15,48,750000,4000000
+SRM University,Private,88.0,85,350000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech,AI",0.25,58,650000,3000000
+SRM AP,Private,82.0,78,300000,South,Amaravati,"Computer Science,Electronics,Mechanical,IT,Civil",0.30,76,480000,2200000
+Thapar University,Private,90.0,86,380000,North,Patiala,"Computer Science,Electronics,Mechanical,Civil,Chemical,Biotech",0.15,50,720000,3600000
+Shiv Nadar University,Private,89.0,85,400000,North,Greater Noida,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.20,54,680000,3200000
+Bennett University,Private,86.0,82,350000,North,Greater Noida,"Computer Science,Electronics,Mechanical,IT,Biotech,AI",0.25,63,600000,2800000
+Amity University Noida,Private,82.0,78,280000,North,Noida,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech,AI",0.35,73,500000,2000000
+Amity University Lucknow,Private,78.0,74,260000,North,Lucknow,"Computer Science,Electronics,Mechanical,Civil,IT",0.40,82,420000,1700000
+KIIT University,Private,87.0,84,280000,East,Bhubaneswar,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech",0.25,60,620000,3000000
+Symbiosis Institute of Technology,Private,88.5,85,400000,West,Pune,"Computer Science,Electronics,Mechanical,IT,Civil,AI",0.20,56,650000,3200000
+Nirma University,Private,87.5,84,300000,West,Ahmedabad,"Computer Science,Electronics,Mechanical,Civil,Chemical,IT",0.20,59,630000,3100000
+SASTRA University,Private,88.0,85,320000,South,Thanjavur,"Computer Science,Electronics,Mechanical,Civil,Biotech,Chemical",0.20,57,640000,3000000
+Amrita University,Private,87.0,84,350000,South,Coimbatore,"Computer Science,Electronics,Mechanical,Civil,Chemical,Biotech,AI",0.20,61,620000,2900000
+Amrita University Bangalore,Private,85.0,82,350000,South,Bangalore,"Computer Science,Electronics,IT,Mechanical",0.22,69,580000,2700000
+PES University,Private,88.5,85,400000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,Biotech,AI",0.15,55,660000,3500000
+LNMIIT Jaipur,Private,86.0,83,320000,North,Jaipur,"Computer Science,Electronics,Mechanical,IT",0.20,62,600000,2800000
+Jaypee Institute of Information Technology,Private,85.0,82,300000,North,Noida,"Computer Science,Electronics,IT,Biotech",0.25,66,580000,2600000
+Jaypee University Anoopshahr,Private,80.0,76,280000,North,Anoopshahr,"Computer Science,Electronics,IT,Mechanical,Civil",0.35,80,440000,1900000
+Lovely Professional University,Private,78.0,72,220000,North,Phagwara,"Computer Science,Electronics,Mechanical,Civil,IT,Aerospace,Biotech",0.40,83,450000,1800000
+Galgotias University,Private,80.0,75,250000,North,Greater Noida,"Computer Science,Electronics,Mechanical,Civil,IT,AI",0.35,78,480000,2000000
+Chandigarh University,Private,82.0,78,280000,North,Mohali,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech,AI",0.35,70,520000,2200000
+Chitkara University,Private,81.0,77,300000,North,Rajpura,"Computer Science,Electronics,Mechanical,Civil,IT",0.35,74,500000,2100000
+Shoolini University,Private,79.0,74,280000,North,Solan,"Computer Science,Electronics,Mechanical,Biotech,IT",0.38,81,460000,1900000
+MNNIT Allahabad,NIT,94.5,89,250000,Central,Prayagraj,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biotech",0.02,35,920000,4800000
+BIT Mesra,Private,89.0,86,280000,East,Ranchi,"Computer Science,Electronics,Mechanical,Civil,Chemical,Biotech,IT",0.15,52,700000,3500000
+BIT Sindri,State,82.0,78,80000,East,Dhanbad,"Computer Science,Electronics,Mechanical,Civil,Mining,Metallurgy",0.05,79,450000,2000000
+ISM Dhanbad,IIT,96.2,90,250000,East,Dhanbad,"Computer Science,Electronics,Mechanical,Civil,Mining,Petroleum,Environmental",0.01,16,1180000,6800000
+NIT Meghalaya,NIT,86.0,83,250000,East,Shillong,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,63,550000,2500000
+NIT Sikkim,NIT,84.0,81,250000,East,Ravangla,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,68,500000,2200000
+NIT Arunachal Pradesh,NIT,83.0,80,250000,East,Yupia,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,70,480000,2000000
+NIT Manipur,NIT,85.0,82,250000,East,Imphal,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,66,520000,2300000
+NIT Mizoram,NIT,84.0,81,250000,East,Aizawl,"Computer Science,Electronics,Mechanical,Civil",0.02,69,490000,2100000
+NIT Nagaland,NIT,82.0,79,250000,East,Dimapur,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,73,460000,1900000
+NIT Uttarakhand,NIT,88.0,85,250000,North,Srinagar (UK),"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,56,680000,3200000
+NIT Goa,NIT,89.0,86,250000,West,Farmagudi,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,53,700000,3400000
+NIT Puducherry,NIT,88.5,85,250000,South,Karaikal,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.02,55,680000,3300000
+NIT Delhi,NIT,92.0,88,250000,North,Delhi,"Computer Science,Electronics,Mechanical,Electrical",0.02,40,850000,4200000
+NIT Andhra Pradesh,NIT,90.0,86,250000,South,Tadepalligudem,"Computer Science,Electronics,Mechanical,Civil,Electrical,Chemical",0.02,51,720000,3500000
+IIITDM Jabalpur,IIIT,91.5,87,200000,Central,Jabalpur,"Computer Science,Electronics,Mechanical,Design",0.02,44,780000,3600000
+IIITDM Kancheepuram,IIIT,90.5,86,200000,South,Chennai,"Computer Science,Electronics,Mechanical,Design",0.02,46,740000,3400000
+IIITDM Kurnool,IIIT,88.0,84,200000,South,Kurnool,"Computer Science,Electronics,Mechanical,Design",0.02,58,640000,2800000
+DA-IICT Gandhinagar,Private,91.0,87,350000,West,Gandhinagar,"Computer Science,IT,Electronics,Communication",0.05,45,800000,4000000
+DAIICT,Private,90.5,87,340000,West,Gandhinagar,"Computer Science,IT,Electronics,Communication",0.05,47,780000,3800000
+PDEU Gandhinagar,Private,88.0,85,280000,West,Gandhinagar,"Computer Science,Mechanical,Civil,Electrical,Chemical,Petroleum",0.08,59,660000,3000000
+IIST Trivandrum,State,96.0,91,150000,South,Trivandrum,"Aerospace,Avionics,Physical Sciences",0.02,28,1100000,5000000
+IISER Pune,State,97.5,93,100000,West,Pune,"Physics,Chemistry,Biology,Mathematics,Earth Sciences",0.01,20,900000,3500000
+IISER Kolkata,State,97.0,92,100000,East,Kolkata,"Physics,Chemistry,Biology,Mathematics",0.01,22,880000,3400000
+IISER Mohali,State,96.5,92,100000,North,Mohali,"Physics,Chemistry,Biology,Mathematics",0.01,24,860000,3300000
+IISER Bhopal,State,96.0,91,100000,Central,Bhopal,"Physics,Chemistry,Biology,Mathematics,Electrical",0.01,26,840000,3200000
+IISER Berhampur,State,94.0,89,100000,East,Berhampur,"Physics,Chemistry,Biology,Mathematics",0.02,34,700000,2800000
+IISER Tirupati,State,94.5,90,100000,South,Tirupati,"Physics,Chemistry,Biology,Mathematics",0.02,32,720000,2900000
+IISER Thiruvananthapuram,State,95.0,90,100000,South,Trivandrum,"Physics,Chemistry,Biology,Mathematics",0.01,30,750000,3000000
+NISER Bhubaneswar,State,95.5,91,100000,East,Bhubaneswar,"Physics,Chemistry,Biology,Mathematics",0.01,28,780000,3100000
+IISC Bangalore,IIT,99.8,96,100000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,Aerospace,Chemical,Materials",0.005,1,2200000,25000000
+IITDH,IIT,95.0,89,250000,South,Dharwad,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.01,19,1050000,5500000
+CMR University,Private,75.0,70,250000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil",0.45,90,380000,1500000
+Christ University,Private,78.0,74,300000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,Data Science",0.40,84,440000,1800000
+Jain University,Private,77.0,73,280000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,AI",0.42,86,420000,1700000
+MS Ramaiah Institute of Technology,Private,86.0,83,350000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech",0.18,64,600000,2800000
+Dayananda Sagar College,Private,84.0,81,320000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,IT",0.20,71,560000,2500000
+New Horizon College of Engineering,Private,80.0,76,280000,South,Bangalore,"Computer Science,Electronics,Mechanical,Civil,IT",0.30,79,460000,2000000
+Sathyabama University,Private,83.0,80,300000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech,Aerospace",0.25,75,520000,2300000
+Saveetha Engineering College,Private,81.0,77,280000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech",0.28,77,480000,2100000
+St Joseph's College of Engineering,Private,82.0,78,250000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT",0.26,76,500000,2200000
+Vellore Institute of Technology,Private,92.0,88,350000,South,Vellore,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical,Biotech,AI",0.15,44,800000,4400000
+KL University,Private,85.0,82,280000,South,Vijayawada,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech",0.22,67,580000,2700000
+Gitam University,Private,84.0,81,260000,South,Visakhapatnam,"Computer Science,Electronics,Mechanical,Civil,IT",0.24,71,550000,2500000
+Vignan University,Private,82.0,78,240000,South,Guntur,"Computer Science,Electronics,Mechanical,Civil,IT",0.28,77,480000,2100000
+CVR College of Engineering,Private,83.0,79,220000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.25,75,500000,2200000
+Vasavi College of Engineering,Private,86.0,83,200000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.18,65,600000,2800000
+CBIT Hyderabad,Private,87.0,84,220000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech",0.16,62,640000,3000000
+MJCET Hyderabad,Private,85.0,82,240000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.20,68,580000,2700000
+MVSR Engineering College,Private,84.0,81,200000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.22,72,550000,2500000
+BVRIT Hyderabad,Private,83.0,80,220000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.23,74,530000,2400000
+SNIST Hyderabad,Private,82.0,79,200000,South,Hyderabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.25,76,500000,2200000
+Netaji Subhas University of Technology,State,95.5,90,180000,North,Delhi,"Computer Science,Electronics,Mechanical,IT,Biotech,Instrumentation",0.03,29,1050000,7500000
+Indraprastha Institute of Information Technology,State,94.5,89,250000,North,Delhi,"Computer Science,Electronics,IT,AI,Computational Biology",0.03,36,1000000,6500000
+NSIT Delhi,State,95.0,90,180000,North,Delhi,"Computer Science,Electronics,Mechanical,IT,Instrumentation",0.03,31,1000000,7000000
+IP University Delhi,State,88.0,84,150000,North,Delhi,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech",0.08,64,620000,2800000
+Jamia Millia Islamia,State,89.0,85,50000,North,Delhi,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.05,58,680000,3000000
+Aligarh Muslim University,State,88.5,85,40000,North,Aligarh,"Computer Science,Electronics,Mechanical,Civil,Electrical,Chemical",0.06,60,660000,2900000
+BHU IT,State,91.0,87,30000,Central,Varanasi,"Computer Science,Electronics,Mechanical,Civil,Electrical,Chemical,Mining,Metallurgy",0.04,50,760000,3500000
+IIT (ISM) Dhanbad,IIT,96.2,90,250000,East,Dhanbad,"Computer Science,Electronics,Mechanical,Civil,Mining,Petroleum,Environmental",0.01,16,1180000,6800000
+Harcourt Butler Technical University,State,85.0,82,80000,North,Kanpur,"Computer Science,Electronics,Mechanical,Civil,Chemical,Leather",0.06,70,540000,2400000
+MITS Gwalior,State,86.0,83,100000,Central,Gwalior,"Computer Science,Electronics,Mechanical,Civil,IT",0.05,66,580000,2600000
+SGSITS Indore,State,87.0,84,90000,Central,Indore,"Computer Science,Electronics,Mechanical,Civil,IT",0.05,62,620000,2800000
+IET Lucknow,State,86.5,83,80000,North,Lucknow,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.05,64,600000,2700000
+HBTI Kanpur,State,85.0,82,80000,North,Kanpur,"Computer Science,Electronics,Mechanical,Civil,Chemical",0.06,68,560000,2500000
+MMMUT Gorakhpur,State,84.0,81,70000,North,Gorakhpur,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.07,72,520000,2300000
+KNIT Sultanpur,State,83.0,80,60000,North,Sultanpur,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.08,76,480000,2100000
+BIET Jhansi,State,82.0,79,60000,North,Jhansi,"Computer Science,Electronics,Mechanical,Civil,Electrical",0.08,78,460000,2000000
+GLA University,Private,81.0,77,280000,North,Mathura,"Computer Science,Electronics,Mechanical,Civil,IT",0.30,80,480000,2100000
+Graphic Era University,Private,79.0,75,260000,North,Dehradun,"Computer Science,Electronics,Mechanical,Civil,IT,Petroleum",0.35,84,440000,1900000
+UPES Dehradun,Private,80.0,76,350000,North,Dehradun,"Computer Science,Electronics,Mechanical,Aerospace,Petroleum,IT",0.30,78,500000,2200000
+DIT University,Private,78.0,74,280000,North,Dehradun,"Computer Science,Electronics,Mechanical,Civil,IT",0.35,86,420000,1800000
+IMS Engineering College,Private,77.0,73,200000,North,Ghaziabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.38,88,400000,1700000
+KIET Ghaziabad,Private,82.0,78,220000,North,Ghaziabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.28,77,500000,2200000
+ABES Engineering College,Private,81.0,77,200000,North,Ghaziabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.30,79,480000,2100000
+Ajay Kumar Garg Engineering College,Private,80.0,76,180000,North,Ghaziabad,"Computer Science,Electronics,Mechanical,Civil,IT",0.32,81,460000,2000000
+GL Bajaj Institute of Technology,Private,79.0,75,190000,North,Greater Noida,"Computer Science,Electronics,Mechanical,Civil,IT",0.34,83,440000,1900000
+SRM Institute of Science and Technology,Private,88.0,85,350000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech,AI",0.25,58,650000,3000000
+VIT University Chennai,Private,90.0,86,350000,South,Chennai,"Computer Science,Electronics,Mechanical,IT,Civil,AI",0.20,54,700000,3500000
+Karunya Institute of Technology,Private,83.0,80,280000,South,Coimbatore,"Computer Science,Electronics,Mechanical,Civil,Biotech,Food Technology",0.25,75,520000,2300000
+Kumaraguru College of Technology,Private,85.0,82,220000,South,Coimbatore,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech",0.20,69,580000,2600000
+Sri Krishna College of Engineering,Private,84.0,81,200000,South,Coimbatore,"Computer Science,Electronics,Mechanical,Civil,IT",0.22,73,550000,2400000
+Bannari Amman Institute of Technology,Private,83.0,80,180000,South,Erode,"Computer Science,Electronics,Mechanical,Civil,IT",0.24,76,520000,2300000
+Kongu Engineering College,Private,84.0,81,200000,South,Erode,"Computer Science,Electronics,Mechanical,Civil,IT,Biotech",0.22,74,540000,2400000
+Coimbatore Institute of Technology,State,88.0,85,120000,South,Coimbatore,"Computer Science,Electronics,Mechanical,Civil,IT,Chemical",0.08,60,660000,3000000
+Government College of Technology,State,87.0,84,80000,South,Coimbatore,"Computer Science,Electronics,Mechanical,Civil,IT",0.10,64,620000,2800000
+Thiagarajar College of Engineering,State,86.0,83,150000,South,Madurai,"Computer Science,Electronics,Mechanical,Civil,IT",0.12,67,600000,2700000
+Mepco Schlenk Engineering College,Private,85.0,82,180000,South,Sivakasi,"Computer Science,Electronics,Mechanical,Civil,IT",0.18,70,580000,2600000
+Kamaraj College of Engineering,Private,82.0,78,150000,South,Virudhunagar,"Computer Science,Electronics,Mechanical,Civil",0.25,78,480000,2100000
+Velammal Engineering College,Private,84.0,81,220000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT",0.22,73,540000,2400000
+Sri Sairam Engineering College,Private,83.0,80,200000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT",0.24,75,520000,2300000
+Rajalakshmi Engineering College,Private,82.0,79,220000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT",0.25,77,500000,2200000
+Easwari Engineering College,Private,81.0,78,200000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT",0.28,80,480000,2100000
+Panimalar Engineering College,Private,80.0,77,180000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT",0.30,82,460000,2000000
+Jerusalem College of Engineering,Private,79.0,76,170000,South,Chennai,"Computer Science,Electronics,Mechanical,Civil,IT",0.32,84,440000,1900000
+Meenakshi Sundararajan Engineering College,Private,81.0,78,190000,South,Chennai,"Computer Science,Electronics,Mechanical,IT",0.28,81,470000,2050000

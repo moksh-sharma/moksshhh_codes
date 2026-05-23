@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Professional data analysis tool - Upload CSV files and get instant insights, statistics, and visualizations">
+    <meta name="keywords" content="data analysis, CSV analyzer, statistics, data visualization, charts">
+    <meta name="author" content="Data Analyzer Pro">
+    <meta name="theme-color" content="#6366f1">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Data Analyzer Pro">
+    <meta property="og:description" content="Professional data analysis tool for CSV files">
+    <meta property="og:type" content="website">
+
+    <title>Data Analyzer Pro | Professional Data Analysis Tool</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">Data Analyzer</span>
+                    <span class="logo-tag">Pro</span>
+                </div>
+            </div>
+            <nav class="nav" id="main-nav">
+                <a href="#" class="nav-link active" data-section="upload">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload</span>
+                </a>
+                <a href="#" class="nav-link disabled" data-section="overview">
+                    <i class="fas fa-table"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-link disabled" data-section="statistics">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Statistics</span>
+                </a>
+                <a href="#" class="nav-link disabled" data-section="visualizations">
+                    <i class="fas fa-chart-area"></i>
+                    <span>Visualize</span>
+                </a>
+                <a href="#" class="nav-link disabled" data-section="analysis">
+                    <i class="fas fa-microscope"></i>
+                    <span>Analysis</span>
+                </a>
+            </nav>
+            <button class="btn btn-outline btn-sm" id="new-file-btn" style="display: none;">
+                <i class="fas fa-plus"></i> New File
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Upload Section -->
+        <section id="upload-section" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h1 class="hero-title">Analyze Your Data <span class="gradient-text">Instantly</span></h1>
+                    <p class="hero-subtitle">Upload your CSV or TXT file and get comprehensive insights, statistics, and
+                        beautiful visualizations in seconds.</p>
+                </div>
+
+                <div class="upload-container">
+                    <div class="upload-area" id="drop-zone">
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div class="upload-icon-bg"></div>
+                            </div>
+                            <h2>Drop your file here</h2>
+                            <p>or click to browse from your computer</p>
+                            <input type="file" id="file-input" accept=".csv,.txt" hidden>
+                            <button class="btn btn-primary btn-lg"
+                                onclick="document.getElementById('file-input').click()">
+                                <i class="fas fa-folder-open"></i> Choose File
+                            </button>
+                            <div class="file-types">
+                                <span><i class="fas fa-file-csv"></i> CSV</span>
+                                <span><i class="fas fa-file-alt"></i> TXT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Lightning Fast</h3>
+                        <p>Process files instantly in your browser with no upload limits</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                        <h3>100% Private</h3>
+                        <p>Your data never leaves your browser - fully client-side processing</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+                        <h3>Rich Insights</h3>
+                        <p>Get detailed statistics, correlations, and interactive charts</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loading-section" class="section">
+            <div class="container">
+                <div class="loading-content">
+                    <div class="loading-spinner">
+                        <div class="spinner-ring"></div>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h2>Analyzing your data...</h2>
+                    <p id="loading-status">Parsing file</p>
+                    <div class="loading-bar">
+                        <div class="loading-progress" id="loading-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overview Section -->
+        <section id="overview-section" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-table"></i> Data Overview</h2>
+                    <p class="section-subtitle">Summary of your uploaded dataset</p>
+                </div>
+
+                <div class="stats-cards" id="overview-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">File Name</span>
+                            <span class="stat-value" id="file-name">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-list-ol"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Rows</span>
+                            <span class="stat-value" id="total-rows">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-columns"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Columns</span>
+                            <span class="stat-value" id="total-cols">-</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-exclamation-circle"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Missing Values</span>
+                            <span class="stat-value" id="missing-count">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-eye"></i> Data Preview</h3>
+                        <div class="pagination">
+                            <button class="btn btn-ghost btn-sm" id="prev-page" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span id="page-info">Page 1 of 1</span>
+                            <button class="btn btn-ghost btn-sm" id="next-page">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="data-table" id="preview-table">
+                                <thead></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-info-circle"></i> Column Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="columns-grid" id="columns-info"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="statistics-section" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-chart-pie"></i> Statistical Analysis</h2>
+                    <p class="section-subtitle">Detailed statistics for numeric and categorical columns</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-hashtag"></i> Numeric Columns</h3>
+                        <span class="badge" id="numeric-count">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="data-table stats-table" id="numeric-stats">
+                                <thead>
+                                    <tr>
+                                        <th>Column</th>
+                                        <th>Count</th>
+                                        <th>Mean</th>
+                                        <th>Std Dev</th>
+                                        <th>Min</th>
+                                        <th>25%</th>
+                                        <th>Median</th>
+                                        <th>75%</th>
+                                        <th>Max</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-font"></i> Categorical Columns</h3>
+                        <span class="badge" id="categorical-count">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="categorical-grid" id="categorical-stats"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualizations Section -->
+        <section id="visualizations-section" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-chart-area"></i> Data Visualizations</h2>
+                    <p class="section-subtitle">Interactive charts to explore your data</p>
+                </div>
+
+                <div class="viz-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-bar"></i> Distribution</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Select Column</label>
+                                    <select class="form-select" id="dist-column"></select>
+                                </div>
+                                <button class="btn btn-primary" id="btn-distribution">
+                                    <i class="fas fa-play"></i> Generate
+                                </button>
+                            </div>
+                            <div class="chart-container" id="dist-chart"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-braille"></i> Scatter Plot</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>X-Axis</label>
+                                    <select class="form-select" id="scatter-x"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Y-Axis</label>
+                                    <select class="form-select" id="scatter-y"></select>
+                                </div>
+                                <button class="btn btn-primary" id="btn-scatter">
+                                    <i class="fas fa-play"></i> Generate
+                                </button>
+                            </div>
+                            <div class="chart-container" id="scatter-chart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-th"></i> Correlation Heatmap</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary" id="btn-correlation">
+                            <i class="fas fa-play"></i> Generate Correlation Matrix
+                        </button>
+                        <div class="chart-container large" id="correlation-chart"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-boxes-stacked"></i> Box Plot Comparison</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary" id="btn-boxplot">
+                            <i class="fas fa-play"></i> Generate Box Plots
+                        </button>
+                        <div class="chart-container large" id="boxplot-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section id="analysis-section" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-microscope"></i> Advanced Analysis</h2>
+                    <p class="section-subtitle">Deeper insights into your data quality and patterns</p>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-question-circle"></i> Missing Values</h3>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-primary" id="btn-missing">
+                                <i class="fas fa-search"></i> Analyze Missing Data
+                            </button>
+                            <div class="analysis-result" id="missing-result"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-fingerprint"></i> Duplicate Detection</h3>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-primary" id="btn-duplicates">
+                                <i class="fas fa-search"></i> Find Duplicates
+                            </button>
+                            <div class="analysis-result" id="duplicates-result"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Outlier Detection</h3>
+                        <span class="helper-badge"><i class="fas fa-info-circle"></i> Using IQR Method</span>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary" id="btn-outliers">
+                            <i class="fas fa-search"></i> Detect Outliers
+                        </button>
+                        <div class="analysis-result" id="outliers-result"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-layer-group"></i> Group By Analysis</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Group By</label>
+                                <select class="form-select" id="groupby-column"></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Aggregate Column</label>
+                                <select class="form-select" id="agg-column"></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Function</label>
+                                <select class="form-select" id="agg-function">
+                                    <option value="mean">Mean</option>
+                                    <option value="sum">Sum</option>
+                                    <option value="count">Count</option>
+                                    <option value="min">Min</option>
+                                    <option value="max">Max</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="btn-groupby">
+                                <i class="fas fa-play"></i> Run
+                            </button>
+                        </div>
+                        <div class="chart-container" id="groupby-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Built with <i class="fas fa-heart"></i> | 100% Client-Side Processing</p>
+            <p class="footer-note">Your data never leaves your browser</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

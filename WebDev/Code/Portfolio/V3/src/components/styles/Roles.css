@@ -1,0 +1,52 @@
+.roles-section {
+  position: relative;
+  z-index: 1;
+  padding: 100px 0 80px;
+  max-width: var(--cMaxWidth, 1400px);
+  margin: 0 auto;
+}
+
+.roles-heading {
+  font-size: 70px;
+  font-weight: 500;
+  margin: 0 0 24px;
+  line-height: 1;
+}
+
+.roles-intro {
+  font-size: 18px;
+  font-weight: 300;
+  opacity: 0.85;
+  max-width: 640px;
+  margin: 0 0 48px;
+}
+
+.roles-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.roles-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--accentColor, #14b8a6);
+}
+
+.roles-desc {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 800px;
+}
+
+@media only screen and (max-width: 768px) {
+  .roles-heading {
+    font-size: 42px;
+  }
+}

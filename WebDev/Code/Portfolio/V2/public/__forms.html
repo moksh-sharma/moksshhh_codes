@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Forms</title>
+</head>
+<body>
+  <!-- Netlify Forms detection: form and field names must match Contact component. Hidden; used only at deploy time. -->
+  <form name="contact" data-netlify="true" hidden>
+    <input type="hidden" name="form-name" value="contact" />
+    <input type="hidden" name="subject" value="New lead from Contact Form" />
+    <input name="name" type="text" />
+    <input name="email" type="email" />
+    <textarea name="message"></textarea>
+  </form>
+</body>
+</html>
